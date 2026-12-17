@@ -1,0 +1,18 @@
+{# =====================================================================
+   SHARED HERO SLIDESHOW  (included by every page's top banner)
+
+   TO CHANGE THE PHOTOS ON ALL PAGES:
+     1. Put your photos inside the folder:  static/images/hero/
+     2. Type each file name in the list below (inside quotes, separated by commas).
+
+   To use DIFFERENT photos on one page only, add this line just above
+   {% include '_hero_slides.html' %} in that page:
+        {% set hero_slides = ['my-photo-1.jpg', 'my-photo-2.jpg'] %}
+   ===================================================================== #}
+{% set _slides = hero_slides if hero_slides is defined else ['hero-1.jpg', 'hero-2.jpg', 'hero-3.jpg'] %}
+<div class="hero-slides" aria-hidden="true">
+  {% for img in _slides %}
+  <div class="hero-slide{% if loop.first %} active{% endif %}" {% if loop.first %}style="background-image:url('{{ url_for('static', filename='images/hero/' ~ img) }}')"{% else %}data-bg="{{ url_for('static', filename='images/hero/' ~ img) }}"{% endif %}></div>
+  {% endfor %}
+</div>
+<div class="hero-overlay"></div>

@@ -165,6 +165,27 @@
   }
 
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+
+ /* ===== INNER PAGE HERO: slideshow, faint overlay, bold text ===== */
+.page-hero{ isolation:isolate; }
+.page-hero .hero-slides{ position:absolute; inset:0; z-index:0; overflow:hidden; }
+.page-hero .hero-slide{
+  position:absolute; inset:0; background-size:cover; background-position:center;
+  opacity:0; transition:opacity 1.5s ease-in-out;
+}
+.page-hero .hero-slide.active{ opacity:1; }
+.page-hero .hero-overlay{
+  position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(rgba(10,18,36,0.20), rgba(10,18,36,0.40));
+}
+.page-hero > .wrap, .page-hero > form{ position:relative; z-index:2; }
+.page-hero .eyebrow{ font-weight:700; text-shadow:0 2px 10px rgba(0,0,0,0.75); }
+.page-hero h1{ font-weight:700; text-shadow:0 2px 16px rgba(0,0,0,0.8); }
+.page-hero p{ font-weight:500; color:#ffffff; text-shadow:0 2px 12px rgba(0,0,0,0.8); }
+@media (max-width:600px){
+  .page-hero{ padding:130px 0 50px; }
+  .page-hero h1{ font-size:2rem; }
+}
 </style>
 </head>
 <body>
@@ -179,7 +200,7 @@
     </a>
     <div class="nav-links">
       <a href="{{url_for('index')}}">Home</a>
-      <a href="{{url_for('about')}}" target="_blank">About Us</a>
+      <a href="{{url_for('about')}}">About Us</a>
       <a href="{{url_for('board')}}">Board</a>
 
       <a href="{{url_for('worship')}}">Worship</a>
@@ -196,6 +217,13 @@
 </header>
 
 <section class="page-hero">
+  {% set hero_slides = ['hero-1.jpg','hero-2.jpg','hero-3.jpg','hero-4.jpg','hero-5.jpg'] %}
+<div class="hero-slides" aria-hidden="true">
+  {% for img in hero_slides %}
+  <div class="hero-slide{% if loop.first %} active{% endif %}" {% if loop.first %}style="background-image:url('{{ url_for('static', filename='images/hero/' ~ img) }}')"{% else %}data-bg="{{ url_for('static', filename='images/hero/' ~ img) }}"{% endif %}></div>
+  {% endfor %}
+</div>
+<div class="hero-overlay"></div>
   <div class="wrap">
     <div class="eyebrow">Governance</div>
     <h1>The Church Board</h1>
@@ -420,6 +448,39 @@
     links.style.display = open ? 'none' : 'flex';
     links.style.cssText += open ? '' : 'position:absolute; top:74px; left:0; right:0; background:#FAF6EC; flex-direction:column; padding:20px 28px; border-bottom:1px solid rgba(15,27,51,0.12); gap:14px; display:flex;';
   });
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.hero-slides').forEach(function(box){
+    var slides = box.querySelectorAll('.hero-slide');
+    if (slides.length < 2) return;
+
+    function ready(s){ return !s.dataset.bg || s.style.backgroundImage; }
+
+    window.addEventListener('load', function(){
+      slides.forEach(function(s){
+        if (!s.dataset.bg) return;
+        var img = new Image();
+        img.onload = function(){ s.style.backgroundImage = "url('" + s.dataset.bg + "')"; };
+        img.src = s.dataset.bg;
+      });
+    });
+
+    var current = 0, timer = null;
+    function next(){
+      var n = current;
+      do { n = (n + 1) % slides.length; } while (n !== current && !ready(slides[n]));
+      if (n === current) return;
+      slides[current].classList.remove('active');
+      slides[n].classList.add('active');
+      current = n;
+    }
+    function start(){ if (!timer) timer = setInterval(next, 6500); }
+    function stop(){ clearInterval(timer); timer = null; }
+    document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
+    start();
+  });
+})();
 </script>
 </body>
 </html>

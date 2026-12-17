@@ -507,6 +507,26 @@
   }
   .modal-box table{font-size:0.78rem;}
   .modal-box table th, .modal-box table td{padding:8px 6px;}
+  /
+* ===== INNER PAGE HERO: slideshow, faint overlay, bold text ===== */
+.page-hero{ isolation:isolate; }
+.page-hero .hero-slides{ position:absolute; inset:0; z-index:0; overflow:hidden; }
+.page-hero .hero-slide{
+  position:absolute; inset:0; background-size:cover; background-position:center;
+  opacity:0; transition:opacity 1.5s ease-in-out;
+}
+.page-hero .hero-slide.active{ opacity:1; }
+.page-hero .hero-overlay{
+  position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(rgba(10,18,36,0.20), rgba(10,18,36,0.40));
+}
+.page-hero > .wrap, .page-hero > form{ position:relative; z-index:2; }
+.page-hero .eyebrow{ font-weight:700; text-shadow:0 2px 10px rgba(0,0,0,0.75); }
+.page-hero h1{ font-weight:700; text-shadow:0 2px 16px rgba(0,0,0,0.8); }
+.page-hero p{ font-weight:500; color:#ffffff; text-shadow:0 2px 12px rgba(0,0,0,0.8); }
+@media (max-width:600px){
+  .page-hero{ padding:130px 0 50px; }
+  .page-hero h1{ font-size:2rem; }
 }
 </style>
 </head>
@@ -530,7 +550,7 @@
             <a href="{{url_for('about')}}#patriarchs">Past Legend</a>
             <a href="{{url_for('about')}}#current">Present Legend</a>
             <a href="{{url_for('about')}}#founder">The Church's Shepherd</a>
-            <a href="{{url_for('about')}}#wife">shepherd's wife</a>
+            <a href="{{url_for('about')}}#wife">Shepherd's wife</a>
             <a href="{{url_for('about')}}#church">The Church</a>
             <a href="{{url_for('about')}}#core-values">Our Core Values</a>
             <a href="{{url_for('about')}}#church-tenets">Church Tenets</a>
@@ -556,6 +576,14 @@
 </header>
 
 <section class="page-hero">
+
+ {% set hero_slides = ['hero-1.jpg','hero-2.jpg','hero-3.jpg','hero-4.jpg','hero-5.jpg'] %}
+<div class="hero-slides" aria-hidden="true">
+  {% for img in hero_slides %}
+  <div class="hero-slide{% if loop.first %} active{% endif %}" {% if loop.first %}style="background-image:url('{{ url_for('static', filename='images/hero/' ~ img) }}')"{% else %}data-bg="{{ url_for('static', filename='images/hero/' ~ img) }}"{% endif %}></div>
+  {% endfor %}
+</div>
+<div class="hero-overlay"></div>
   <div class="wrap">
     <div class="eyebrow">Who We Are</div>
     <h1>Celestial Church of Christ, Global Blessed Crusader, Saint Michael Parish</h1>
@@ -634,13 +662,17 @@
         <div class="img-ph">
             <img src="../static/images/rev_lawal.jpeg">
         </div>
-        <div class="caption"><h4>RT. REV. Victor Lawal</h4><span></span></div>
+        <div class="caption"><h4>RT. REV. Victor Lawal</h4>
+            <span>Spiritual leader CCC Nigeria Diocese</span>
+        </div>
       </div>
       <div class="patriarch-card">
         <div class="img-ph">
             <img src="../static/images/baba_olufowora.jpeg">
         </div>
-        <div class="caption"><h4>Rev. Pro. David Abiodun Olufowora</h4><span></span></div>
+        <div class="caption"><h4>Rev. Pro. David Abiodun Olufowora</h4>
+            <span>Spiritual leader CCC Nigeria Diocese</span>
+        </div>
       </div>
     </div>
   </div>
@@ -660,6 +692,7 @@
   <a href="#" class="btn btn-dark" style="margin-top:34px;" data-modal="shepherd-bio">Read More....</a>
 </p>
   </div>
+  </div>
 </section>
 
 <section class="inner-section" style="background-color:white" id="wife">
@@ -677,10 +710,11 @@
   <a href="#" class="btn btn-dark" style="margin-top:34px;" data-modal="wife-bio">Read More....</a>
 </p>
   </div>
+  </div>
 </section>
 <br>
 
-<section class="inner-section" style="background-color:white" id="wife">
+<section class="inner-section" style="background-color:white" id="oluso-mom">
   <div class="wrap two-col">
     <div class="lead-media">
         <img src="../static/images/oluso_mum.jpeg" alt="oluso">
@@ -688,19 +722,27 @@
     <div class="text-block">
       <div class="eyebrow">The Shepherd's Mother</div>
         <h3>MOTHER IN CELESTIAL ABIBAT ABOSEDE DIXON</h3>
-        Born into the Muslim family of Alhaji Abudu Aina of Shagamu and Alhaja Afusat Aina, née Oyebanjo, of Shagamu and Ode-Lemo respectively.
-        She began her primary education at Amadiya Primary School, Elegbata, Lagos Island, and later attended Remo Divisional High School, Shagamu, where she completed her secondary education.
-        In 1983, she returned to Lagos and began her working career with the Ministry of Environment and Physical Planning.
-        She dedicated 35 years of meritorious service to the ministry before retiring honorably as an Executive Officer.
+        Born into the Muslim family of Alhaji Abudu Aina of Shagamu and Alhaja Afusat Aina,
+        née Oyebanjo, of Shagamu and Ode-Lemo respectively.
+        She began her primary education at Amadiya Primary School,
+        Elegbata, Lagos Island, and later attended Remo Divisional High School,
+        Shagamu, where she completed her secondary education.
+        In 1983, she returned to Lagos and began her working career with the Ministry of
+        Environment and Physical Planning.
+        She dedicated 35 years of meritorious service to the ministry before retiring honorably
+        as an Executive Officer.
         MC Abibat Abosede Dixon became a member of the Celestial Church of Christ in 1981.
-        Through her commitment, faith, and dedication to the work of God, she rose to the rank of Mother Celestial (MC).
+        Through her commitment, faith, and dedication to the work of God, she rose to the rank
+        of Mother Celestial (MC).
         She has remained devoted to the service of God and the advancement of His work.
         She is blessed with three boys and grandchildren, whom she considers among her greatest blessings from God.
         Looking back on her life, career, family, and spiritual journey,
-        MC Abibat Abosede Dixon gives all glory and honor to God Almighty for His faithfulness, protection, grace, and abundant blessings.
+        MC Abibat Abosede Dixon gives all glory and honor to God Almighty for His faithfulness, protection, grace,
+        and abundant blessings.
         To God alone be all the glory.
         </p>
-          </div>
+    </div>
+  </div>
 </section>
 
 <section class="inner-section"  id="church">
@@ -796,14 +838,16 @@ earth, burning altar lights, and using incense, holy water, and perfume </li>
     </div>
     <div class="people-grid">
 
-      <div class="people-card">
+        <div class="people-card"><div class="people-avatar"></div>
+          <h4>The Board</h4><span>Policies &amp; Oversight</span>
+      </div>
+
+          <div class="people-card">
           <div class="people-avatar">
               <img src="../static/images/CCCSHEPERD.jpg" alt="oluso">
           </div>
-          <h4>The Shepherd</h4><span>Spiritual Vision, Direction &amp; Leadership</span></div>
-
-      <div class="people-card"><div class="people-avatar"></div>
-          <h4>The Board</h4><span>Policies &amp; Oversight</span></div>
+          <h4>The Shepherd</h4><span>Spiritual Vision, Direction &amp; Leadership</span>
+      </div>
 
       <div class="people-card"><div class="people-avatar"></div><h4>Secretary</h4><span>Secretariat</span></div>
 
@@ -1783,6 +1827,28 @@ Her journey from Abeokuta, Ogun State, to the United States is a testament to he
 Glory be to God for all He has done in her life.</p>`
 },
 
+"oluso-mom": {
+  eyebrow: "The Shepherd's Mother",
+  title: "Mother In Celestial Abibat Dixon",
+  html: `<p>*THE SHEPHERD's Mother *
+       She began her primary education at Amadiya Primary School,
+        Elegbata, Lagos Island, and later attended Remo Divisional High School,
+        Shagamu, where she completed her secondary education.
+        In 1983, she returned to Lagos and began her working career with the Ministry of
+        Environment and Physical Planning.
+        She dedicated 35 years of meritorious service to the ministry before retiring honorably
+        as an Executive Officer.
+        MC Abibat Abosede Dixon became a member of the Celestial Church of Christ in 1981.
+        Through her commitment, faith, and dedication to the work of God, she rose to the rank
+        of Mother Celestial (MC).
+        She has remained devoted to the service of God and the advancement of His work.
+        She is blessed with three boys and grandchildren, whom she considers among her greatest blessings from God.
+        Looking back on her life, career, family, and spiritual journey,
+        MC Abibat Abosede Dixon gives all glory and honor to God Almighty for His faithfulness, protection, grace,
+        and abundant blessings.
+        To God alone be all the glory.</p>`
+},
+
 'church-bio': {
     eyebrow: 'The Church',
     title: 'CCC Saint Michael Parish',
@@ -1852,7 +1918,7 @@ Glory be to God for all He has done in her life.</p>`
     `
     },
 
-        "mode-of-worship": {
+   "mode-of-worship": {
       eyebrow: "Ecclesiastical Administration (MoW)",
       title: "Mode of Worship (MoW)",
       html: `<p>The mode of worship in the Celestial Church of Christ (CCC) is centered on reverence, holiness, prayer, praise, and strict obedience to biblical teachings as revealed through the Holy Spirit. Worship is orderly, participatory, and spiritually focused.</p>
@@ -2212,6 +2278,40 @@ document.querySelectorAll('.nav-links a').forEach(link => {
         }
     });
 });
+
+</script>
+<script>
+(function(){
+  document.querySelectorAll('.hero-slides').forEach(function(box){
+    var slides = box.querySelectorAll('.hero-slide');
+    if (slides.length < 2) return;
+
+    function ready(s){ return !s.dataset.bg || s.style.backgroundImage; }
+
+    window.addEventListener('load', function(){
+      slides.forEach(function(s){
+        if (!s.dataset.bg) return;
+        var img = new Image();
+        img.onload = function(){ s.style.backgroundImage = "url('" + s.dataset.bg + "')"; };
+        img.src = s.dataset.bg;
+      });
+    });
+
+    var current = 0, timer = null;
+    function next(){
+      var n = current;
+      do { n = (n + 1) % slides.length; } while (n !== current && !ready(slides[n]));
+      if (n === current) return;
+      slides[current].classList.remove('active');
+      slides[n].classList.add('active');
+      current = n;
+    }
+    function start(){ if (!timer) timer = setInterval(next, 6500); }
+    function stop(){ clearInterval(timer); timer = null; }
+    document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
+    start();
+  });
+})();
 </script>
 </body>
 </html>

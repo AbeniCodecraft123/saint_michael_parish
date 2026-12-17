@@ -2,464 +2,373 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Youth Registration —  Celestial Church of Christ, Saint Michael Parish</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Youth Registration — Celestial Church of Christ, Saint Michael Parish</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-    --ivory:#FAF6EC;
-    --midnight:#0F1B33;
-    --gold:#C89B3C;
-    --gold-soft:#E4C77A;
-    --skyline:#4C6E91;
-    --ink:#20222A;
-    --white:#FFFFFF;
-    --line: rgba(15,27,51,0.12);
-    --shadow: 0 20px 50px rgba(15,27,51,0.12);
-    --radius: 14px;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    font-family:'Work Sans', sans-serif;
-    color:var(--ink);
-    background:var(--ivory);
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:inherit; text-decoration:none;}
-  h1,h2,h3,h4{font-family:'Cormorant Garamond', serif; font-weight:600; line-height:1.15; color:var(--midnight);}
-  .eyebrow{
-    font-size:0.72rem; letter-spacing:0.22em; text-transform:uppercase;
-    color:var(--gold); font-weight:600; display:flex; align-items:center; gap:10px;
-  }
-  .eyebrow::before{content:''; width:22px; height:1px; background:var(--gold);}
-  .wrap{max-width:1160px; margin:0 auto; padding:0 28px;}
-  :focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+  --ivory:#FAF6EC;
+  --midnight:#0F1B33;
+  --gold:#C89B3C;
+  --gold-soft:#E4C77A;
+  --skyline:#4C6E91;
+  --ink:#20222A;
+  --white:#FFFFFF;
+  --line:rgba(15,27,51,0.12);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Work Sans', sans-serif; color:var(--ink); background:var(--midnight); line-height:1.6; -webkit-font-smoothing:antialiased;}
+a{color:inherit; text-decoration:none;}
+img{max-width:100%; display:block;}
+h1,h2,h3,h4{font-family:'Cormorant Garamond', serif; font-weight:600; line-height:1.15; color:var(--midnight);}
+:focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
 
-  .star{position:relative; display:inline-block; width:14px; height:14px;}
-  .star svg{width:100%; height:100%;}
+.star{position:relative; display:inline-block; width:14px; height:14px;}
+.star svg{width:100%; height:100%;}
 
-  /* Header */
-  header{
-    position:fixed; top:0; left:0; right:0; z-index:100;
-    background:rgba(250,246,236,0.88); backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav{display:flex; align-items:center; justify-content:space-between; padding:16px 28px; max-width:1160px; margin:0 auto;}
-  .brand{display:flex; align-items:center; gap:12px;}
-  .brand .star svg circle, .brand .star svg path{fill:var(--gold);}
-  .brand-text{display:flex; flex-direction:column; line-height:1.05;}
-  .brand-text .brand-eyebrow{font-family:'Work Sans'; font-size:0.6rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); font-weight:700;}
-  .brand-text .brand-name{font-family:'Cormorant Garamond', serif; font-size:1.45rem; font-weight:700; color:var(--midnight); letter-spacing:0.01em;}
-  .nav-links{display:flex; gap:34px; font-size:0.9rem; font-weight:500;}
-  .nav-links a{position:relative; padding:4px 0; color:var(--midnight);}
-  .nav-links a::after{content:''; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--gold); transition:width .25s ease;}
-  .nav-links a:hover::after{width:100%;}
-  .nav-cta{
-    background:var(--midnight); color:var(--ivory); padding:10px 22px; border-radius:30px;
-    font-size:0.85rem; font-weight:600; letter-spacing:0.02em;
-    border:1px solid var(--midnight); transition:all .25s ease;
-  }
-  .nav-cta:hover{background:var(--gold); border-color:var(--gold); color:var(--midnight);}
-  .menu-toggle{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px;}
-  .menu-toggle span{width:22px; height:2px; background:var(--midnight); display:block;}
+header{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(250,246,236,0.92); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex; align-items:center; justify-content:space-between; padding:16px 28px; max-width:1160px; margin:0 auto;}
+.brand{display:flex; align-items:center; gap:12px;}
+.brand .star svg path{fill:var(--gold);}
+.brand-text{display:flex; flex-direction:column; line-height:1.05;}
+.brand-text .brand-eyebrow{font-family:'Work Sans'; font-size:0.6rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); font-weight:700;}
+.brand-text .brand-name{font-family:'Cormorant Garamond', serif; font-size:1.45rem; font-weight:700; color:var(--midnight); letter-spacing:0.01em;}
+.nav-links{display:flex; gap:34px; font-size:0.9rem; font-weight:500;}
+.nav-links a{position:relative; padding:4px 0; color:var(--midnight);}
+.nav-links a::after{content:''; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--gold); transition:width .25s ease;}
+.nav-links a:hover::after{width:100%;}
+.menu-toggle{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px;}
+.menu-toggle span{width:22px; height:2px; background:var(--midnight); display:block;}
 
-  @media (max-width: 900px){
-    .nav-links, .nav-cta{display:none;}
-    .menu-toggle{display:flex;}
-  }
+.bg-slides{position:fixed; inset:0; z-index:-2; overflow:hidden; background:var(--midnight);}
+.bg-slide{
+  position:absolute; inset:0; background-size:cover; background-position:center 40%;
+  opacity:0; transition:opacity 1.5s ease-in-out;
+}
+.bg-slide.active{opacity:1;}
+.bg-veil{
+  position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(rgba(10,18,36,0.08), rgba(10,18,36,0.22));
+}
 
-  .btn{
-    display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:14px 30px; border-radius:30px;
-    font-size:0.92rem; font-weight:600; cursor:pointer; border:1px solid transparent; transition:all .25s ease;
-  }
-  .btn-primary{background:var(--gold); color:var(--midnight);}
-  .btn-primary:hover{background:var(--gold-soft); transform:translateY(-2px);}
+.reg-page{
+  min-height:100vh; min-height:100dvh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:calc(110px + env(safe-area-inset-top,0px)) 16px calc(40px + env(safe-area-inset-bottom,0px));
+}
+.reg-shell{width:100%; max-width:760px; display:flex; flex-direction:column; gap:22px;}
 
-  /* Page hero (dramatic starfield) */
-  .page-hero{
-    position:relative; padding:170px 0 90px; text-align:center;
-    background:radial-gradient(ellipse 80% 100% at 50% 0%, #1c2e52 0%, var(--midnight) 60%, #0a1224 100%);
-    color:var(--ivory); overflow:hidden;
-  }
-  .hero-stars{position:absolute; inset:0; z-index:0;}
-  .hero-stars span{
-    position:absolute; width:2px; height:2px; background:var(--gold-soft); border-radius:50%;
-    opacity:0.7; animation:twinkle 4s ease-in-out infinite;
-  }
-  @keyframes twinkle{0%,100%{opacity:0.15;} 50%{opacity:0.9;}}
-  .hero-glow{
-    position:absolute; top:-10%; left:50%; transform:translateX(-50%);
-    width:640px; height:640px; border-radius:50%;
-    background:radial-gradient(circle, rgba(200,155,60,0.28) 0%, rgba(200,155,60,0) 68%);
-    z-index:0;
-  }
-  .page-hero .wrap{position:relative; z-index:2;}
-  .page-hero .eyebrow{justify-content:center; color:var(--gold-soft); margin-bottom:16px;}
-  .page-hero .eyebrow::before{background:var(--gold-soft);}
-  .page-hero h1{color:var(--white); font-size:clamp(2.2rem,5vw,3.4rem);}
-  .page-hero p{color:rgba(250,246,236,0.72); max-width:520px; margin:16px auto 0; font-weight:300;}
-  @media (prefers-reduced-motion: reduce){
-    .hero-stars span{animation:none;}
-  }
+.glass{
+  background:rgba(250,246,236,0.82);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  border:1px solid rgba(255,255,255,0.5);
+  border-radius:18px;
+  box-shadow:0 24px 60px rgba(0,0,0,0.35);
+  padding:clamp(20px,4vw,38px);
+  color:var(--ink);
+}
+.eyebrow{
+  font-size:0.72rem; letter-spacing:0.22em; text-transform:uppercase;
+  color:#8a6418; font-weight:600; display:flex; align-items:center; justify-content:center; gap:10px;
+}
+.eyebrow::before{content:''; width:22px; height:1px; background:#8a6418;}
+.heading-card{text-align:center;}
+.heading-card .eyebrow{margin-bottom:12px;}
+.heading-card h1{font-size:clamp(2rem,5vw,2.8rem); margin-bottom:10px;}
+.heading-card p{color:#4a4d57; font-weight:300; max-width:520px; margin:0 auto;}
 
-  /* Registration section */
-  .register-section{padding:90px 0 120px;}
-  .form-shell{max-width:760px; margin:-60px auto 0; position:relative; z-index:3;}
+.step-label{display:none; font-size:0.76rem; letter-spacing:0.14em; text-transform:uppercase; color:#8a6418; font-weight:700; margin-bottom:6px;}
 
-  .form-card{
-    background:var(--white); border:1px solid var(--line); border-radius:20px;
-    padding:48px; box-shadow:var(--shadow);
-  }
-  @media (max-width: 650px){
-    .form-card{padding:30px 22px;}
-  }
+.sec{display:block; border-top:1px solid var(--line); padding-top:24px; margin-top:24px;}
+.sec:first-of-type{border-top:none; padding-top:0; margin-top:0;}
+.sec-title{display:flex; align-items:center; gap:12px; margin-bottom:18px;}
+.sec-title .num{
+  width:34px; height:34px; border-radius:50%; flex-shrink:0;
+  background:linear-gradient(135deg,var(--gold),var(--gold-soft)); color:var(--midnight);
+  display:inline-flex; align-items:center; justify-content:center;
+  font-size:0.8rem; font-weight:800;
+}
+.sec-title h2{font-size:1.4rem;}
 
-  .form-section-title{
-    display:flex; align-items:center; gap:14px; margin:38px 0 24px;
-  }
-  .form-section-title:first-of-type{margin-top:0;}
-  .form-section-title .num{
-    width:30px; height:30px; border-radius:50%; background:var(--midnight); color:var(--gold-soft);
-    display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond', serif;
-    font-size:1rem; font-weight:700; flex-shrink:0;
-  }
-  .form-section-title h2{font-size:1.4rem;}
+.form-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px 18px;}
+.field{display:flex; flex-direction:column; gap:6px; min-width:0;}
+.field.full{grid-column:1 / -1;}
+.field label{font-size:0.84rem; font-weight:600; color:var(--midnight);}
+.form-control{
+  width:100%; max-width:100%; padding:13px 14px;
+  border:1px solid var(--line); border-radius:10px;
+  background:var(--white); color:var(--ink);
+  font-family:inherit; font-size:16px;
+}
+.form-control:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(200,155,60,0.2);}
+select.form-control{appearance:auto;}
+.text-danger{color:#b3261e; font-size:0.8rem;}
 
-  .form-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
-  .form-group{display:flex; flex-direction:column;}
-  .form-group.full{grid-column:1 / -1;}
+.flash{padding:14px; border-radius:10px; margin-bottom:18px; font-weight:500; font-size:0.9rem;}
+.flash.success{background:#eaf7ea; color:#155724; border:1px solid #c3e6cb;}
+.flash.danger, .flash.error{background:#fdeaea; color:#721c24; border:1px solid #f5c6cb;}
+.flash.warning{background:#fff3cd; color:#856404; border:1px solid #ffeeba;}
+.flash.info{background:#e8f4fd; color:#0c5460; border:1px solid #bee5eb;}
 
-  .form-group label{
-    display:block; font-size:0.78rem; font-weight:600; letter-spacing:0.03em; text-transform:uppercase;
-    color:var(--midnight); margin-bottom:8px;
-  }
-  .form-group input,
-  .form-group select,
-  .form-group textarea{
-    width:100%; padding:13px 16px; border:1px solid var(--line); border-radius:10px; font-family:inherit;
-    font-size:0.94rem; background:var(--ivory); color:var(--ink); transition:border-color .2s ease;
-  }
-  .form-group input:focus,
-  .form-group select:focus,
-  .form-group textarea:focus{
-    border-color:var(--gold); outline:none;
-  }
-  .form-group textarea{min-height:110px; resize:vertical;}
+.step-nav{display:none;}
+.submit-btn{
+  display:flex; width:100%; justify-content:center; align-items:center; margin-top:26px;
+  border:none; cursor:pointer; font-family:inherit; font-size:0.95rem; font-weight:600;
+  padding:15px 20px; border-radius:30px;
+  background:var(--gold); color:var(--midnight); transition:background .25s ease;
+}
+.submit-btn:hover{background:var(--gold-soft);}
 
-  .submit-btn{
-    width:100%; margin-top:38px; padding:16px; border:none; border-radius:30px;
-    background:var(--midnight); color:var(--ivory); font-family:'Work Sans', sans-serif;
-    font-size:0.98rem; font-weight:600; letter-spacing:0.02em; cursor:pointer; transition:all .25s ease;
-  }
-  .submit-btn:hover{background:var(--gold); color:var(--midnight);}
+footer{background:var(--midnight); color:rgba(250,246,236,0.72); padding:70px 0 0; position:relative; z-index:1;}
+.wrap{max-width:1160px; margin:0 auto; padding:0 28px;}
+.footer-grid{
+  display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:40px;
+  padding-bottom:44px; border-bottom:1px solid rgba(250,246,236,0.12);
+}
+.footer-grid h5{color:var(--gold-soft); font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:18px; font-weight:700;}
+.footer-grid a{display:block; font-size:0.9rem; margin-bottom:11px; color:rgba(250,246,236,0.75); transition:color .2s ease;}
+.footer-grid a:hover{color:var(--gold-soft);}
+.footer-brand{display:flex; align-items:center; gap:10px; font-family:'Cormorant Garamond', serif; font-size:1.6rem; font-weight:700; color:var(--white); margin-bottom:12px;}
+.footer-about{font-size:0.9rem; font-weight:300; line-height:1.7; max-width:300px; margin-bottom:22px;}
+.footer-social{display:flex; gap:12px; flex-wrap:wrap;}
+.footer-social a{
+  width:42px; height:42px; border-radius:50%; margin:0;
+  border:1px solid rgba(228,199,122,0.5); color:var(--gold-soft);
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.8rem; font-weight:700; transition:all .25s ease;
+}
+.footer-social a:hover{background:var(--gold); border-color:var(--gold); color:var(--midnight);}
+.footer-contact p{font-size:0.9rem; margin-bottom:11px; line-height:1.6;}
+.footer-contact a{display:inline; margin:0;}
+.footer-bottom{
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+  padding:26px 0 calc(28px + env(safe-area-inset-bottom,0px)); font-size:0.8rem;
+}
+.footer-bottom a{color:var(--gold-soft);}
 
-  .flash{
-    padding:14px 18px; margin-bottom:24px; border-radius:10px; font-size:0.9rem; font-weight:500;
+@media (min-width:1024px){
+  .reg-shell{max-width:800px;}
+}
+@media (max-width:900px){
+  .nav-links, .nav-cta{display:none;}
+  .menu-toggle{display:flex;}
+  .footer-grid{grid-template-columns:1fr 1fr; gap:34px;}
+  .footer-grid > div:first-child{grid-column:1 / -1;}
+}
+@media (max-width:700px){
+  .reg-page{padding-left:12px; padding-right:12px;}
+  .reg-shell{gap:16px;}
+  .form-grid{grid-template-columns:1fr;}
+  .form-control{min-height:50px;}
+  .sec{display:none; border-top:none; padding-top:0; margin-top:0;}
+  .sec.active{display:block; animation:stepIn .4s ease both;}
+  .step-label{display:block;}
+  .step-nav{display:flex; gap:10px; margin-top:26px;}
+  .step-nav button{
+    flex:1; min-height:50px; border-radius:999px; cursor:pointer;
+    font-family:inherit; font-size:0.95rem; font-weight:700;
   }
-  .flash.success{background:rgba(52,140,90,0.1); color:#2b6a45; border:1px solid rgba(52,140,90,0.25);}
-  .flash.danger{background:rgba(196,60,60,0.08); color:#9b2c2c; border:1px solid rgba(196,60,60,0.25);}
-
-  .error{
-    color:#c0392b; font-size:0.78rem; margin-top:6px; font-weight:500;
-  }
-
-  @media (max-width: 650px){
-    .form-grid{grid-template-columns:1fr;}
-    .form-group.full{grid-column:auto;}
-  }
-
-  /* Footer */
-  footer{background:var(--midnight); color:rgba(250,246,236,0.7); padding:70px 0 30px;}
-  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:50px; border-bottom:1px solid rgba(250,246,236,0.12);}
-  .footer-grid h5{color:var(--gold-soft); font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:18px; font-weight:600;}
-  .footer-grid a{display:block; font-size:0.9rem; margin-bottom:12px; color:rgba(250,246,236,0.72);}
-  .footer-grid a:hover{color:var(--gold-soft);}
-  .footer-brand{display:flex; align-items:center; gap:10px; font-family:'Cormorant Garamond', serif; font-size:1.6rem; font-weight:700; color:var(--white); margin-bottom:14px;}
-  .footer-bottom{display:flex; justify-content:space-between; padding-top:26px; font-size:0.8rem; flex-wrap:wrap; gap:10px;}
-  @media (max-width: 900px){
-    .footer-grid{grid-template-columns:1fr 1fr;}
-  }
+  .step-prev{background:transparent; border:1.5px solid rgba(15,27,51,0.2); color:var(--midnight);}
+  .step-next{background:var(--midnight); border:none; color:#fff;}
+  form.is-first .step-prev{display:none;}
+  form.is-last .step-next{display:none;}
+  form:not(.is-last) .submit-btn{display:none;}
+  form.is-last .submit-btn{margin-top:0;}
+  .footer-grid{grid-template-columns:1fr; gap:30px;}
+  .footer-bottom{flex-direction:column; align-items:flex-start;}
+  footer{padding-top:54px;}
+}
+@media (max-width:360px), (max-height:640px) and (max-width:700px){
+  .reg-page{padding-top:calc(92px + env(safe-area-inset-top,0px));}
+  .glass{padding:18px; border-radius:14px;}
+  .heading-card h1{font-size:1.7rem;}
+  .heading-card p{font-size:0.88rem;}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .reg-page{justify-content:flex-start; padding-top:calc(84px + env(safe-area-inset-top,0px));}
+  .heading-card{padding:14px;}
+  .heading-card h1{font-size:1.6rem; margin-bottom:4px;}
+  .heading-card p{font-size:0.85rem;}
+}
+@keyframes stepIn{
+  from{opacity:0; transform:translateX(14px);}
+  to{opacity:1; transform:none;}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  .bg-slide{transition:none;}
+  .sec.active{animation:none;}
+}
 </style>
 </head>
-
 <body>
 <header>
   <nav class="nav">
-    <a href="{{url_for('index')}}" class="brand" style="text-decoration:none;">
+    <a href="{{ url_for('index') }}" class="brand">
       <span class="star"><svg viewBox="0 0 24 24"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg></span>
       <div class="brand-text">
-        <h2 class="brand-eyebrow"><b>Celestial Church of Christ</b></h2>
+        <span class="brand-eyebrow">Celestial Church of Christ</span>
         <span class="brand-name">Saint Michael Parish</span>
       </div>
     </a>
     <div class="nav-links">
-      <a href="{{url_for('index')}}">Home</a>
-      <a href="{{url_for('about')}}" target="_blank">About Us</a>
-      <a href="{{url_for('worship')}}">Worship</a>
-      <a href="{{url_for('sermons')}}">Sermons</a>
-      <a href="{{url_for('gallery')}}">Gallery</a>
-      <a href="{{url_for('announcements')}}">Announcements</a>
-      <a href="{{url_for('contact')}}">Contact</a>
+      <a href="{{ url_for('index') }}">Home</a>
+      <a href="{{ url_for('about') }}">About Us</a>
+      <a href="{{ url_for('board') }}">Board</a>
+      <a href="{{ url_for('worship') }}">Worship</a>
+      <a href="{{ url_for('sermons') }}">Sermons</a>
+      <a href="{{ url_for('gallery') }}">Gallery</a>
+      <a href="{{ url_for('announcements') }}">Announcements</a>
+      <a href="{{ url_for('contact') }}">Contact</a>
+      <a href="{{ url_for('give') }}">Give</a>
     </div>
-    <a href="{{url_for('give')}}" class="nav-cta">Give</a>
     <button class="menu-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
   </nav>
 </header>
 
-<section class="page-hero">
-  <div class="hero-glow"></div>
-  <div class="hero-stars">
-    <span style="top:15%; left:12%;"></span>
-    <span style="top:30%; left:80%; animation-delay:1s;"></span>
-    <span style="top:60%; left:25%; animation-delay:2s;"></span>
-    <span style="top:70%; left:65%; animation-delay:1.5s;"></span>
-    <span style="top:20%; left:50%; animation-delay:0.5s;"></span>
-    <span style="top:45%; left:90%; animation-delay:2.5s;"></span>
-  </div>
-  <div class="wrap">
-    <div class="eyebrow">Youths Department</div>
-    <h1>Youth Registration</h1>
-    <p>Join the young people of Saint Michael Parish in fellowship, service, and growth. Fill in your details below to become a registered member.</p>
-  </div>
-</section>
+<div class="bg-slides" aria-hidden="true">
+  {% set hero_slides = ['hero-1.jpg','hero-2.jpg','hero-3.jpg','hero-4.jpg','hero-5.jpg'] %}
+  {% for img in hero_slides %}
+  <div class="bg-slide{% if loop.first %} active{% endif %}" {% if loop.first %}style="background-image:url('{{ url_for('static', filename='images/hero/' ~ img) }}')"{% else %}data-bg="{{ url_for('static', filename='images/hero/' ~ img) }}"{% endif %}></div>
+  {% endfor %}
+</div>
+<div class="bg-veil" aria-hidden="true"></div>
 
-<section class="register-section">
-  <div class="wrap">
-    <div class="form-shell">
-      <div class="form-card">
+<main class="reg-page">
+  <div class="reg-shell">
 
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                {% for category, message in messages %}
-                    <div class="flash {{ category }}">
-                        {{ message }}
-                    </div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
-
-        <form method="POST">
-
-            {{ form.hidden_tag() }}
-
-            <div class="form-section-title"><span class="num">1</span><h2>Personal Information</h2></div>
-
-            <div class="form-grid">
-
-                <div class="form-group">
-                    {{ form.first_name.label }}
-                    {{ form.first_name(placeholder="Enter first name") }}
-
-                    {% for error in form.first_name.errors %}
-                        <span class="error">{{ error }}</span>
-                    {% endfor %}
-                </div>
-
-                <div class="form-group">
-                    {{ form.last_name.label }}
-                    {{ form.last_name(placeholder="Enter last name") }}
-
-                    {% for error in form.last_name.errors %}
-                        <span class="error">{{ error }}</span>
-                    {% endfor %}
-                </div>
-
-                <div class="form-group">
-                    {{ form.other_name.label }}
-                    {{ form.other_name(placeholder="Enter other name") }}
-
-                    {% for error in form.other_name.errors %}
-                        <span class="error">{{ error }}</span>
-                    {% endfor %}
-                </div>
-
-                <div class="form-group">
-                    {{ form.gender.label }}
-                    {{ form.gender }}
-
-                    {% for error in form.gender.errors %}
-                        <span class="error">{{ error }}</span>
-                    {% endfor %}
-                </div>
-
-                <div class="form-group">
-                    {{ form.date_of_birth.label }}
-                    {{ form.date_of_birth }}
-
-                    {% for error in form.date_of_birth.errors %}
-                        <span class="error">{{ error }}</span>
-                    {% endfor %}
-                </div>
-
-                <div class="form-group">
-                    {{ form.age.label }}
-                    {{ form.age(placeholder="Enter age") }}
-
-                    {% for error in form.age.errors %}
-                        <span class="error">{{ error }}</span>
-                    {% endfor %}
-                </div>
-
-                <div class="form-group">
-                    {{ form.marital_status.label }}
-                    {{ form.marital_status }}
-
-                    {% for error in form.marital_status.errors %}
-                        <span class="error">{{ error }}</span>
-                    {% endfor %}
-                </div>
-
-            </div>
-
-
-            <div class="form-section-title"><span class="num">2</span><h2>Contact Information</h2></div>
-
-            <div class="form-grid">
-
-                <div class="form-group">
-                    {{ form.phone.label }}
-                    {{ form.phone(placeholder="e.g. 08012345678") }}
-
-                    {% for error in form.phone.errors %}
-                        <span class="error">{{ error }}</span>
-                    {% endfor %}
-                </div>
-
-                <div class="form-group">
-                    {{ form.email.label }}
-                    {{ form.email(placeholder="example@email.com") }}
-
-                    {% for error in form.email.errors %}
-                        <span class="error">{{ error }}</span>
-                    {% endfor %}
-                </div>
-
-                <div class="form-group full">
-                    {{ form.address.label }}
-                    {{ form.address(placeholder="Enter residential address") }}
-
-                    {% for error in form.address.errors %}
-                        <span class="error">{{ error }}</span>
-                    {% endfor %}
-                </div>
-
-            </div>
-
-
-            <div class="form-section-title"><span class="num">3</span><h2>Education &amp; Occupation</h2></div>
-
-            <div class="form-grid">
-
-                <div class="form-group">
-                    {{ form.school.label }}
-                    {{ form.school(placeholder="Name of school") }}
-
-                    {% for error in form.school.errors %}
-                        <span class="error">{{ error }}</span>
-                    {% endfor %}
-                </div>
-
-                <div class="form-group">
-                    {{ form.occupation.label }}
-                    {{ form.occupation(placeholder="Occupation") }}
-
-                    {% for error in form.occupation.errors %}
-                        <span class="error">{{ error }}</span>
-                    {% endfor %}
-                </div>
-
-                <div class="form-group">
-                    {{ form.department.label }}
-                    {{ form.department(placeholder="Church department") }}
-
-                    {% for error in form.department.errors %}
-                        <span class="error">{{ error }}</span>
-                    {% endfor %}
-                </div>
-
-            </div>
-
-
-            <div class="form-section-title"><span class="num">4</span><h2>Emergency Contact</h2></div>
-
-            <div class="form-grid">
-
-                <div class="form-group">
-                    {{ form.emergency_contact_name.label }}
-                    {{ form.emergency_contact_name(
-                        placeholder="Emergency contact name"
-                    ) }}
-
-                    {% for error in form.emergency_contact_name.errors %}
-                        <span class="error">{{ error }}</span>
-                    {% endfor %}
-                </div>
-
-                <div class="form-group">
-                    {{ form.emergency_contact_phone.label }}
-                    {{ form.emergency_contact_phone(
-                        placeholder="Emergency contact phone"
-                    ) }}
-
-                    {% for error in form.emergency_contact_phone.errors %}
-                        <span class="error">{{ error }}</span>
-                    {% endfor %}
-                </div>
-
-            </div>
-
-            {{ form.submit(
-                class="submit-btn",
-                value="Complete Youth Registration"
-            ) }}
-
-        </form>
-
-      </div>
+    <div class="glass heading-card">
+      <div class="eyebrow">Youths Department</div>
+      <h1>Youth Registration</h1>
+      <p>Join the young people of Saint Michael Parish in fellowship, service, and growth. Fill in your details below to become a registered member.</p>
     </div>
+
+    <div class="glass form-card">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <div class="step-label" id="stepLabel"></div>
+
+      <form method="POST" id="regForm">
+        {{ form.hidden_tag() }}
+
+        <div class="sec">
+          <div class="sec-title"><span class="num">1</span><h2>Personal Information</h2></div>
+          <div class="form-grid">
+            <div class="field">{{ form.first_name.label }}{{ form.first_name(class="form-control", placeholder="Enter first name") }}{% for error in form.first_name.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}</div>
+            <div class="field">{{ form.last_name.label }}{{ form.last_name(class="form-control", placeholder="Enter last name") }}{% for error in form.last_name.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}</div>
+            <div class="field">{{ form.other_name.label }}{{ form.other_name(class="form-control", placeholder="Enter other name") }}{% for error in form.other_name.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}</div>
+            <div class="field">{{ form.gender.label }}{{ form.gender(class="form-control") }}{% for error in form.gender.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}</div>
+            <div class="field">{{ form.date_of_birth.label }}{{ form.date_of_birth(class="form-control") }}{% for error in form.date_of_birth.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}</div>
+            <div class="field">{{ form.age.label }}{{ form.age(class="form-control", placeholder="Enter age") }}{% for error in form.age.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}</div>
+            <div class="field full">{{ form.marital_status.label }}{{ form.marital_status(class="form-control") }}{% for error in form.marital_status.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}</div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-title"><span class="num">2</span><h2>Contact Information</h2></div>
+          <div class="form-grid">
+            <div class="field">{{ form.phone.label }}{{ form.phone(class="form-control", placeholder="e.g. 08012345678") }}{% for error in form.phone.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}</div>
+            <div class="field">{{ form.email.label }}{{ form.email(class="form-control", placeholder="example@email.com") }}{% for error in form.email.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}</div>
+            <div class="field full">{{ form.address.label }}{{ form.address(class="form-control", placeholder="Enter residential address") }}{% for error in form.address.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}</div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-title"><span class="num">3</span><h2>Education &amp; Occupation</h2></div>
+          <div class="form-grid">
+            <div class="field">{{ form.school.label }}{{ form.school(class="form-control", placeholder="Name of school") }}{% for error in form.school.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}</div>
+            <div class="field">{{ form.occupation.label }}{{ form.occupation(class="form-control", placeholder="Occupation") }}{% for error in form.occupation.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}</div>
+            <div class="field full">{{ form.department.label }}{{ form.department(class="form-control", placeholder="Church department") }}{% for error in form.department.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}</div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <div class="sec-title"><span class="num">4</span><h2>Emergency Contact</h2></div>
+          <div class="form-grid">
+            <div class="field">{{ form.emergency_contact_name.label }}{{ form.emergency_contact_name(class="form-control", placeholder="Full name") }}{% for error in form.emergency_contact_name.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}</div>
+            <div class="field">{{ form.emergency_contact_phone.label }}{{ form.emergency_contact_phone(class="form-control", placeholder="e.g. 08012345678") }}{% for error in form.emergency_contact_phone.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}</div>
+          </div>
+        </div>
+
+        <div class="step-nav">
+          <button type="button" class="step-prev">Back</button>
+          <button type="button" class="step-next">Next</button>
+        </div>
+
+        {{ form.submit(class="submit-btn", value="Complete Youth Registration") }}
+      </form>
+    </div>
+
   </div>
-</section>
+</main>
 
 <footer>
   <div class="wrap">
     <div class="footer-grid">
       <div>
         <div class="footer-brand">
-          <span class="star"><svg viewBox="0 0 24 24" fill="#E4C77A"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg></span>
-          Celestial Church of Christ
+          <span class="star"><svg viewBox="0 0 24 24" fill="#E4C77A" width="20" height="20"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg></span>
+          Saint Michael Parish
         </div>
-        <p style="font-size:0.88rem; max-width:280px; font-weight:300;">Saint Michael Parish &mdash; a community of faith, order, and light in the Aladura tradition.</p>
+        <p class="footer-about">Celestial Church of Christ, Global Blessed Crusader. A community of faith, order, and light in the Aladura tradition.</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">&#9654;</a>
+          <a href="https://wa.me/2348037126207" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+          <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X">X</a>
+        </div>
       </div>
       <div>
         <h5>Explore</h5>
-        <a href="{{url_for('about')}}">About Us</a>
-        <a href="{{url_for('worship')}}">Worship</a>
-        <a href="{{url_for('sermons')}}">Sermons</a>
-        <a href="{{url_for('gallery')}}">Gallery</a>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('about') }}">About Us</a>
+        <a href="{{ url_for('board') }}">The Board</a>
+        <a href="{{ url_for('worship') }}">Worship</a>
+        <a href="{{ url_for('sermons') }}">Sermons</a>
+        <a href="{{ url_for('gallery') }}">Gallery</a>
+        <a href="{{ url_for('announcements') }}">Announcements</a>
+      </div>
+      <div>
+        <h5>Get Involved</h5>
+        <a href="{{ url_for('give') }}">Give</a>
+        <a href="{{ url_for('prayer_request') }}">Prayer Request</a>
+        <a href="{{ url_for('youth_registration') }}">Register as Youth</a>
+        <a href="{{ url_for('index') }}#register">Register as Member</a>
+        <a href="{{ url_for('contact') }}">Contact Us</a>
       </div>
       <div>
         <h5>Church</h5>
-        <a href="{{url_for('about')}}#governance">Governance &amp; Policies</a>
-        <a href="{{url_for('about')}}#departments">Departments</a>
-        <a href="{{url_for('announcements')}}">Resources</a>
-        <a href="{{url_for('give')}}">Give</a>
+        <a href="{{ url_for('about') }}#governance">Governance &amp; Policies</a>
+        <a href="{{ url_for('about') }}#departments">Departments</a>
+        <a href="{{ url_for('about') }}#church-tenets">Church Tenets</a>
+        <a href="{{ url_for('about') }}#core-values">Core Values</a>
+        <a href="{{ url_for('about') }}#disciplinary">Disciplinary Matters</a>
       </div>
-      <div>
+      <div class="footer-contact">
         <h5>Contact</h5>
-        <a href="{{url_for('contact')}}">Parish Address</a>
-        <a href="{{url_for('contact')}}">Phone / WhatsApp</a>
-        <a href="{{url_for('contact')}}">Email the Office</a>
+        <p>Tosho Village, via Nlemo<br>Abeokuta, Ogun State, Nigeria</p>
+        <p><a href="https://wa.me/2348037126207" target="_blank" rel="noopener">WhatsApp: +234 803 712 6207</a></p>
+        <p><a href="mailto:sowoduni03@gmail.com">sowoduni03@gmail.com</a></p>
+        <p><a href="{{ url_for('contact') }}">Send us a message</a></p>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Celestial Church of Christ, Global Blessed Crusader, Saint Michael Parish. All rights reserved.</span>
-      <span>Built for the Kingdom.</span>
-            <span>Developed by <a href="https://abenicodecraftportfolio.netlify.app/"> abenicodecraft</a></span>
-
+      <span>Built for the Kingdom. Developed by <a href="https://abenicodecraftportfolio.netlify.app/">abenicodecraft</a></span>
     </div>
   </div>
 </footer>
@@ -467,11 +376,108 @@
 <script>
   const toggle = document.querySelector('.menu-toggle');
   const links = document.querySelector('.nav-links');
-  toggle.addEventListener('click', ()=>{
+  toggle.addEventListener('click', () => {
     const open = links.style.display === 'flex';
     links.style.display = open ? 'none' : 'flex';
     links.style.cssText += open ? '' : 'position:absolute; top:74px; left:0; right:0; background:#FAF6EC; flex-direction:column; padding:20px 28px; border-bottom:1px solid rgba(15,27,51,0.12); gap:14px; display:flex;';
   });
+</script>
+<script>
+(function(){
+  var box = document.querySelector('.bg-slides');
+  if (box){
+    var slides = box.querySelectorAll('.bg-slide');
+    if (slides.length > 1){
+      function ready(s){ return !s.dataset.bg || s.style.backgroundImage; }
+      window.addEventListener('load', function(){
+        slides.forEach(function(s){
+          if (!s.dataset.bg) return;
+          var img = new Image();
+          img.onload = function(){ s.style.backgroundImage = "url('" + s.dataset.bg + "')"; };
+          img.src = s.dataset.bg;
+        });
+      });
+      var current = 0, timer = null;
+      var next = function(){
+        var n = current;
+        do { n = (n + 1) % slides.length; } while (n !== current && !ready(slides[n]));
+        if (n === current) return;
+        slides[current].classList.remove('active');
+        slides[n].classList.add('active');
+        current = n;
+      };
+      var start = function(){ if (!timer) timer = setInterval(next, 6500); };
+      var stop = function(){ clearInterval(timer); timer = null; };
+      document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
+      start();
+    }
+  }
+
+  var form = document.getElementById('regForm');
+  var secs = [].slice.call(form.querySelectorAll('.sec'));
+  var label = document.getElementById('stepLabel');
+  var prevBtn = form.querySelector('.step-prev');
+  var nextBtn = form.querySelector('.step-next');
+  var card = form.closest('.form-card');
+  var mq = window.matchMedia('(max-width:700px)');
+  var titles = secs.map(function(s){ return s.querySelector('h2').textContent; });
+  var cur = 0;
+
+  var errIdx = secs.findIndex(function(s){ return s.querySelector('.text-danger'); });
+  if (errIdx > -1) cur = errIdx;
+
+  function showStep(i, scroll){
+    cur = i;
+    secs.forEach(function(s, k){ s.classList.toggle('active', k === i); });
+    label.textContent = 'Step ' + (i + 1) + ' of ' + secs.length + ' · ' + titles[i];
+    form.classList.toggle('is-first', i === 0);
+    form.classList.toggle('is-last', i === secs.length - 1);
+    if (scroll && mq.matches){
+      window.scrollTo({ top: card.getBoundingClientRect().top + window.pageYOffset - 90, behavior: 'smooth' });
+    }
+  }
+
+  function stepValid(i){
+    var fields = [].slice.call(secs[i].querySelectorAll('input, select, textarea'));
+    for (var k = 0; k < fields.length; k++){
+      if (!fields[k].checkValidity()){
+        fields[k].reportValidity();
+        return false;
+      }
+    }
+    return true;
+  }
+
+  nextBtn.addEventListener('click', function(){
+    if (stepValid(cur)) showStep(cur + 1, true);
+  });
+  prevBtn.addEventListener('click', function(){
+    showStep(cur - 1, true);
+  });
+  form.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' && mq.matches && cur < secs.length - 1 && e.target.tagName !== 'TEXTAREA'){
+      e.preventDefault();
+      nextBtn.click();
+    }
+  });
+
+  function applyLayout(){
+    if (mq.matches){
+      showStep(cur, false);
+    } else {
+      secs.forEach(function(s){ s.classList.remove('active'); });
+      label.textContent = '';
+    }
+  }
+  applyLayout();
+  if (mq.addEventListener) mq.addEventListener('change', applyLayout);
+  else if (mq.addListener) mq.addListener(applyLayout);
+
+  form.addEventListener('submit', function(){
+    var btn = form.querySelector('.submit-btn');
+    if (btn){ btn.disabled = true; btn.value = 'Submitting…'; }
+  });
+})();
 </script>
 </body>
 </html>

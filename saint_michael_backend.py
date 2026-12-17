@@ -1,9 +1,5 @@
 import os
 import uuid
-import hmac
-import json
-import hashlib
-import requests
 from functools import wraps
 from flask import session, jsonify
 from dotenv import load_dotenv
@@ -14,12 +10,11 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
 from flask import Flask, render_template, request, flash, redirect, url_for
-from flask_sqlalchemy import SQLAlchemy
 from flask_wtf.csrf import CSRFProtect
 from church_database import (db, PrayerForm, Prayer_Request, NewMember, NewMemberForm, Announcement, Gallery,
-                             Sermon, SermonForm, DonationForm, Donation, AnnouncementForm,
+                             Sermon, SermonForm, Donation, AnnouncementForm,
                              GalleryForm, Youth, YouthForm , ActivityLog,ResourceForm, Resource)
-from decimal import Decimal
+
 from flask_dance.contrib.google import make_google_blueprint, google
 app = Flask(__name__, template_folder='templates', static_folder='static')
 app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL')
@@ -73,12 +68,20 @@ def try_parse_date(value):
             continue
     return None
 
+ADMIN_PUBLIC_ENDPOINTS = {'admin_login', 'admin_google_callback', 'admin_logout'}
+ADMIN_FORM_ENDPOINTS = {'announcements_form', 'gallery_form', 'sermon_form', 'resource_form'}
 
-
-
-
-if app.debug:
-    os.environ["OAUTHLIB_INSECURE_TRANSPORT"] = "1"
+@app.before_request
+def require_admin_for_admin_pages():
+    endpoint = request.endpoint
+    if endpoint is None:
+        return None
+    is_admin_page = request.path.startswith('/admin') or endpoint in ADMIN_FORM_ENDPOINTS
+    if not is_admin_page or endpoint in ADMIN_PUBLIC_ENDPOINTS:
+        return None
+    if session.get('admin_email'):
+        return None
+    return redirect(url_for('admin_login'))
 
 google_bp = make_google_blueprint(
     client_id=os.getenv('GOOGLE_CLIENT_ID'),
@@ -199,10 +202,8 @@ def index():
         recent_announcements=recent_announcements, announcement_total=announcement_total
     )
 
-# Maps search keywords to (endpoint, anchor) — the actual page + section
-# where that content lives. Add entries as you add content to new pages.
 SITE_SEARCH_INDEX = [
-    # --- About page sections ---
+
     {"endpoint": "about", "anchor": "founder", "keywords": [
         "shepherd", "michael olusegun olufowora", "olufowora",
         "most superior evangelist", "founder of the parish",
@@ -394,264 +395,6 @@ def prayer_request():
             'Your prayer request has been forwarded to the shepherd, we pray that the Lord Almighty will accept all your prayer')
     return render_template('prayer_request_form.html', form=form)
 
-
-
-OPAY_CASHIER_URL = "https://testapi.opaycheckout.com/api/v1/international/cashier/create"
-
-
-def verify_opay_callback_signature(payload_dict, received_sha512):
-    """Verify an incoming OPay callback really came from OPay."""
-    secret_key = os.getenv("OPAY_SECRET_KEY")  # your Secret/Private key
-    payload_string = json.dumps(payload_dict, separators=(",", ":"), ensure_ascii=False)
-    expected = hmac.new(
-        secret_key.encode("utf-8"),
-        payload_string.encode("utf-8"),
-        hashlib.sha512
-    ).hexdigest()
-    return hmac.compare_digest(expected, received_sha512 or "")
-
-
-"""@app.route("/give", methods=["GET", "POST"])
-def give():
-    form = DonationForm()
-
-    if form.validate_on_submit():
-        amount = Decimal(form.amount.data)
-        reference = f"DON-{uuid.uuid4().hex[:20].upper()}"
-
-        donation = Donation(
-            full_name=form.full_name.data,
-            email=form.email.data,
-            phone=form.phone.data,
-            donation_type=form.donation_type.data,
-            amount=amount,
-            status="pending",
-            reference=reference,
-        )
-        db.session.add(donation)
-        db.session.commit()
-
-        payload = {
-            "country": "NG",
-            "reference": reference,
-            "amount": {
-                "total": int(amount * 100),   # naira -> kobo
-                "currency": "NGN"
-            },
-            "returnUrl": url_for("donation_summary", reference=reference, _external=True),
-            "callbackUrl": url_for("opay_callback", _external=True),
-            "cancelUrl": url_for("give", _external=True),
-            "expireAt": 30,
-            "userInfo": {
-                "userEmail": form.email.data,
-                "userMobile": form.phone.data,
-                "userName": form.full_name.data,
-            },
-            "product": {
-                "name": "Church Donation",
-                "description": f"Church donation - {form.donation_type.data}",
-            },
-        }
-
-        try:
-            headers = {
-                "Content-Type": "application/json",
-                "Accept": "application/json",
-                "Authorization": f"Bearer {os.getenv('OPAY_PUBLIC_KEY')}",
-                "MerchantId": os.getenv("OPAY_MERCHANT_ID"),
-            }
-
-            response = requests.post(OPAY_CASHIER_URL, headers=headers, json=payload, timeout=30)
-            result = response.json()
-            print("OPAY RESPONSE:", json.dumps(result, ensure_ascii=True))
-
-            if response.status_code != 200 or result.get("code") != "00000":
-                flash(result.get("message", "Unable to initialize OPay payment."), "error")
-                return redirect(url_for("give"))
-
-            data = result.get("data", {})
-            checkout_url = data.get("cashierUrl")
-            if not checkout_url:
-                flash("OPay did not return a checkout URL.", "error")
-                return redirect(url_for("give"))
-
-            donation.opay_order_no = data.get("orderNo")
-            db.session.commit()
-
-            ActivityLog.log(f"Giving initiated — ₦{amount} ({form.donation_type.data})")
-            return redirect(checkout_url)
-
-        except requests.RequestException as e:
-            print("OPay request error:", e)
-            flash("Unable to connect to OPay. Please try again.", "error")
-            return redirect(url_for("give"))
-
-    return render_template("give.html", title="Give", form=form)
-
-@csrf.exempt
-@app.route("/opay/callback", methods=["POST"])
-def opay_callback():
-    data = request.get_json()
-    payload = data.get("payload", {})
-    received_sig = data.get("sha512")
-
-    if not verify_opay_callback_signature(payload, received_sig):
-        print("OPay callback: signature mismatch — rejecting")
-        return jsonify({"status": "invalid signature"}), 400
-
-    reference = payload.get("reference")
-    donation = Donation.query.filter_by(reference=reference).first()
-
-    if not donation:
-        return jsonify({"status": "error"}), 404
-
-    if payload.get("status") == "SUCCESS":
-        donation.status = "successful"
-        donation.opay_transaction_id = payload.get("transactionId")
-        donation.payment_method = payload.get("instrumentType")
-        donation.payment_response = data
-        db.session.commit()
-
-    return jsonify({"status": "success"}), 200
-"""
-
-import base64
-
-MONNIFY_BASE_URL = os.getenv("MONNIFY_BASE_URL", "https://sandbox.monnify.com")
-MONNIFY_API_KEY = os.getenv("MONNIFY_API_KEY")
-MONNIFY_SECRET_KEY = os.getenv("MONNIFY_SECRET_KEY")
-MONNIFY_CONTRACT_CODE = os.getenv("MONNIFY_CONTRACT_CODE")
-
-
-def get_monnify_token():
-    """Authenticate with Monnify and return a Bearer access token (valid 1 hour)."""
-    credentials = f"{MONNIFY_API_KEY}:{MONNIFY_SECRET_KEY}"
-    encoded = base64.b64encode(credentials.encode()).decode()
-    resp = requests.post(
-        f"{MONNIFY_BASE_URL}/api/v1/auth/login",
-        headers={"Authorization": f"Basic {encoded}"},
-        timeout=30,
-    )
-    resp.raise_for_status()
-    return resp.json()["responseBody"]["accessToken"]
-
-
-def verify_monnify_webhook_signature(raw_body, received_signature):
-    """Verify an incoming Monnify webhook really came from Monnify."""
-    expected = hmac.new(
-        MONNIFY_SECRET_KEY.encode("utf-8"),
-        raw_body,
-        hashlib.sha512
-    ).hexdigest()
-    return hmac.compare_digest(expected, received_signature or "")
-
-
-@app.route("/give", methods=["GET", "POST"])
-def give():
-    form = DonationForm()
-
-    if form.validate_on_submit():
-        amount = Decimal(form.amount.data)
-        reference = f"DON-{uuid.uuid4().hex[:20].upper()}"
-
-        donation = Donation(
-            full_name=form.full_name.data,
-            email=form.email.data,
-            phone=form.phone.data,
-            donation_type=form.donation_type.data,
-            amount=amount,
-            status="pending",
-            reference=reference,
-        )
-        db.session.add(donation)
-        db.session.commit()
-
-        payload = {
-            "amount": float(amount),               # NOTE: Monnify wants plain Naira, NOT kobo like OPay was
-            "customerName": form.full_name.data,
-            "customerEmail": form.email.data,
-            "paymentReference": reference,
-            "paymentDescription": f"Church donation - {form.donation_type.data}",
-            "currencyCode": "NGN",
-            "contractCode": MONNIFY_CONTRACT_CODE,
-            "redirectUrl": url_for("donation_summary", reference=reference, _external=True),
-            "paymentMethods": ["ACCOUNT_TRANSFER", "CARD"],
-        }
-
-        try:
-            token = get_monnify_token()
-            response = requests.post(
-                f"{MONNIFY_BASE_URL}/api/v1/merchant/transactions/init-transaction",
-                headers={
-                    "Content-Type": "application/json",
-                    "Authorization": f"Bearer {token}",
-                },
-                json=payload,
-                timeout=30,
-            )
-            result = response.json()
-            logger.info("MONNIFY RESPONSE: %s", json.dumps(result, ensure_ascii=True)[:2000])
-
-            if not result.get("requestSuccessful"):
-                flash(result.get("responseMessage", "Unable to initialize payment."), "error")
-                return redirect(url_for("give"))
-
-            data = result.get("responseBody", {})
-            checkout_url = data.get("checkoutUrl")
-            if not checkout_url:
-                flash("Monnify did not return a checkout URL.", "error")
-                return redirect(url_for("give"))
-
-            donation.opay_order_no = data.get("transactionReference")   # reused field — see note below
-            db.session.commit()
-
-            ActivityLog.log(f"Giving initiated — ₦{amount} ({form.donation_type.data})")
-            return redirect(checkout_url)
-
-        except requests.RequestException as e:
-            print("Monnify request error:", e)
-            flash("Unable to connect to Monnify. Please try again.", "error")
-            return redirect(url_for("give"))
-
-    return render_template("give.html", title="Give", form=form)
-
-
-@csrf.exempt
-@app.route("/monnify/callback", methods=["POST"])
-def monnify_callback():
-    raw_body = request.get_data()
-    received_sig = request.headers.get("monnify-signature")
-
-    if not verify_monnify_webhook_signature(raw_body, received_sig):
-        print("Monnify webhook: signature mismatch — rejecting")
-        return jsonify({"status": "invalid signature"}), 400
-
-    data = request.get_json()
-    event_data = data.get("eventData", {})
-    reference = event_data.get("paymentReference")
-
-    donation = Donation.query.filter_by(reference=reference).first()
-    if not donation:
-        return jsonify({"status": "error"}), 404
-
-    if event_data.get("paymentStatus") == "PAID":
-        donation.status = "successful"
-        donation.opay_transaction_id = event_data.get("transactionReference")  # reused field
-        donation.payment_method = event_data.get("paymentMethod")
-        donation.payment_response = data
-        db.session.commit()
-
-    return jsonify({"status": "success"}), 200
-
-@app.route("/donation/<reference>")
-def donation_summary(reference):
-    donation = Donation.query.filter_by(reference=reference).first_or_404()
-    return render_template("donation_summary.html", donation=donation)
-
-
-@app.route("/donation/success")
-def donation_success():
-    return render_template("donation_success.html")
 
 from datetime import timedelta
 
@@ -1081,6 +824,9 @@ def download_all_youths():
 @app.route('/board')
 def board():
     return render_template('board_page.html')
+
+from payment import register_payment_routes
+register_payment_routes(app, csrf)
 
 with app.app_context():
     db.create_all()
