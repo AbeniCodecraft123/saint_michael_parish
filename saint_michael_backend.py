@@ -14,10 +14,11 @@ from flask_wtf.csrf import CSRFProtect
 from church_database import (db, PrayerForm, Prayer_Request, NewMember, NewMemberForm, Announcement, Gallery,
                              Sermon, SermonForm, Donation, AnnouncementForm,
                              GalleryForm, Youth, YouthForm , ActivityLog,ResourceForm, Resource)
-
+from chat import chat_bp, is_active_member, seed_chat_members
 from flask_dance.contrib.google import make_google_blueprint, google
 app = Flask(__name__, template_folder='templates', static_folder='static')
 app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL')
+app.config['SQLALCHEMY_BINDS'] = {'chat': os.getenv('CHAT_DATABASE_URL', 'sqlite:///chat.db')}
 app.config["SECRET_KEY"] = os.getenv('APP_SECRET_KEY')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.config['SECURITY_PASSWORD_SALT'] = os.environ.get('SECURITY_PASSWORD_SALT')
@@ -56,9 +57,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 console_handler = logging.StreamHandler()
-console_handler.setLevel(logging.INFO)
-console_handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
-logging.getLogger().addHandler(console_handler)
+
 
 def try_parse_date(value):
     for fmt in ('%Y-%m-%d', '%d-%m-%Y', '%d/%m/%Y', '%B %d, %Y', '%b %d, %Y', '%B %Y', '%b %Y'):
@@ -114,38 +113,38 @@ def admin_login():
 
 @app.route('/admin/google/callback')
 def admin_google_callback():
-
     if not google.authorized:
         flash("Google authentication failed.", "danger")
         return redirect(url_for('admin_login'))
 
     response = google.get("/oauth2/v2/userinfo")
-
     if not response.ok:
         flash("Could not retrieve your Google account information.", "danger")
         return redirect(url_for('admin_login'))
 
     userinfo = response.json()
-
     email = (userinfo.get("email") or "").lower()
+    name = userinfo.get("name")
 
-    if email not in ADMIN_EMAILS:
-        flash(
-            "This Google account isn't authorized for admin access.",
-            "danger"
-        )
-        return redirect(url_for('admin_login'))
+    if email in ADMIN_EMAILS:
+        session.permanent = True
+        session["admin_email"] = email
+        session["admin_name"] = name
+        session["admin_picture"] = userinfo.get("picture")
+        if is_active_member(email):
+            session["chat_email"] = email
+            session["chat_name"] = name
+        ActivityLog.log(f'Admin login: {name}')
+        return redirect(url_for("admin_dashboard"))
 
-    session["admin_email"] = email
-    session["admin_name"] = userinfo.get("name")
-    session["admin_picture"] = userinfo.get("picture")
+    if is_active_member(email):
+        session.permanent = True
+        session["chat_email"] = email
+        session["chat_name"] = name
+        return redirect(url_for("chat.inbox"))
 
-    ActivityLog.log(
-        f'Admin login: {userinfo.get("name")}'
-    )
-
-    return redirect(url_for("admin_dashboard"))
-
+    flash("This Google account is not authorized for this site.", "danger")
+    return redirect(url_for('admin_login'))
 
 @app.route('/admin/logout')
 def admin_logout():
@@ -398,7 +397,7 @@ def prayer_request():
 
 from datetime import timedelta
 
-@app.route('/admin_dashboard', methods=["GET"])
+@app.route('/' + os.getenv("ADMIN_PATH", "office-change-me"), methods=["GET"])
 @admin_required
 def admin_dashboard():
     week_ago = datetime.utcnow() - timedelta(days=7)
@@ -827,9 +826,11 @@ def board():
 
 from payment import register_payment_routes
 register_payment_routes(app, csrf)
+app.register_blueprint(chat_bp)
 
 with app.app_context():
     db.create_all()
+    seed_chat_members()
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0')
+    app.run(debug=True, use_reloader=False, host='0.0.0.0', port=5000)

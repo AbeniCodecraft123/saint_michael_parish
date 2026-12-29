@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Give — Offering — Celestial Church of Christ, Saint Michael Parish</title>
+<title>Give — Celestial Church of Christ, Saint Michael Parish</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -16,20 +16,12 @@
   --ink:#20222A;
   --white:#FFFFFF;
   --line:rgba(15,27,51,0.12);
-  --radius:14px;
 }
 *{box-sizing:border-box; margin:0; padding:0;}
 html{scroll-behavior:smooth;}
-body{
-  font-family:'Work Sans', sans-serif;
-  color:var(--ink);
-  background:var(--ivory);
-  line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-}
+body{font-family:'Work Sans', sans-serif; color:var(--ink); background:var(--midnight); line-height:1.6; -webkit-font-smoothing:antialiased;}
 a{color:inherit; text-decoration:none;}
-img{max-width:100%; display:block;}
-h1,h2,h3,h4{font-family:'Cormorant Garamond', serif; font-weight:600; line-height:1.15; color:var(--midnight);}
+h1,h2,h3,h4,h5{font-family:'Cormorant Garamond', serif; font-weight:600; line-height:1.15; color:var(--midnight);}
 :focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
 
 .star{position:relative; display:inline-block; width:14px; height:14px;}
@@ -37,7 +29,7 @@ h1,h2,h3,h4{font-family:'Cormorant Garamond', serif; font-weight:600; line-heigh
 
 header{
   position:fixed; top:0; left:0; right:0; z-index:100;
-  background:rgba(250,246,236,0.92); backdrop-filter:blur(10px);
+  background:rgba(250,246,236,0.92); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
 }
 .nav{display:flex; align-items:center; justify-content:space-between; padding:16px 28px; max-width:1160px; margin:0 auto;}
@@ -54,25 +46,20 @@ header{
 .menu-toggle span{width:22px; height:2px; background:var(--midnight); display:block;}
 
 .bg-slides{position:fixed; inset:0; z-index:-2; overflow:hidden; background:var(--midnight);}
-.bg-slide{
-  position:absolute; inset:0; background-size:cover; background-position:center 40%;
-  opacity:0; transition:opacity 1.5s ease-in-out;
-}
+.bg-slide{position:absolute; inset:0; background-size:cover; background-position:center 40%; opacity:0; transition:opacity 1.5s ease-in-out;}
 .bg-slide.active{opacity:1;}
-.bg-veil{
-  position:fixed; inset:0; z-index:-1; pointer-events:none;
-  background:linear-gradient(rgba(10,18,36,0.25), rgba(10,18,36,0.50));
-}
+.bg-veil{position:fixed; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(rgba(10,18,36,0.08), rgba(10,18,36,0.22));}
 
 .give-page{
   min-height:100vh; min-height:100dvh;
   display:flex; flex-direction:column; align-items:center; justify-content:center;
   padding:calc(110px + env(safe-area-inset-top,0px)) 16px calc(40px + env(safe-area-inset-bottom,0px));
 }
-.give-shell{width:100%; max-width:640px; display:flex; flex-direction:column; gap:22px;}
+.give-shell{width:100%; max-width:700px; display:flex; flex-direction:column; gap:22px;}
 
 .glass{
-  background:rgba(250,246,236,0.94);
+  background:rgba(250,246,236,0.82);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
   border:1px solid rgba(255,255,255,0.5);
   border-radius:18px;
   box-shadow:0 24px 60px rgba(0,0,0,0.35);
@@ -87,112 +74,128 @@ header{
 .heading-card{text-align:center;}
 .heading-card .eyebrow{justify-content:center; margin-bottom:12px;}
 .heading-card h1{font-size:clamp(2rem,5vw,2.8rem); margin-bottom:10px;}
-.heading-card p{color:#4a4d57; font-weight:300; max-width:480px; margin:0 auto;}
+.heading-card p{color:#4a4d57; font-weight:300; max-width:520px; margin:0 auto;}
 
-.form-panel .note{font-size:0.92rem; color:#4a4d57; font-weight:300; margin-bottom:22px; text-align:center;}
-.form-row{display:flex; flex-direction:column; gap:6px; margin-bottom:16px;}
-.form-row label{font-size:0.85rem; font-weight:600; color:var(--midnight);}
-.form-control{
-  width:100%; max-width:100%; padding:13px 14px;
-  border:1px solid var(--line); border-radius:10px;
-  background:var(--white); color:var(--ink);
-  font-family:inherit; font-size:16px;
+.bank-card h2{font-size:clamp(1.6rem,4vw,2rem); margin:10px 0 18px;}
+.bank-list{display:grid; gap:12px; margin-bottom:24px;}
+.bank-row{
+  display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+  background:var(--white); border:1px solid var(--line); border-radius:12px; padding:14px 16px;
 }
-.form-control:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(200,155,60,0.2);}
-.text-danger{color:#b3261e; font-size:0.8rem;}
-
-.give-summary{
-  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
-  background:var(--ivory); border:1px solid var(--line); border-radius:12px;
-  padding:16px 18px; margin:22px 0; font-size:0.92rem;
+.bank-row dt{font-size:0.72rem; text-transform:uppercase; letter-spacing:0.12em; color:#8a6418; font-weight:700;}
+.bank-row dd{font-family:'Cormorant Garamond', serif; font-size:1.3rem; color:var(--midnight); font-weight:700; word-break:break-word;}
+.value-wrap{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.copy-btn{
+  border:1px solid var(--line); background:var(--ivory); color:var(--midnight);
+  font-family:inherit; font-size:0.78rem; font-weight:600; padding:7px 14px; border-radius:20px; cursor:pointer;
+  transition:all .2s ease;
 }
-.give-summary strong{color:var(--midnight); word-break:break-word;}
+.copy-btn:hover{background:var(--midnight); color:var(--ivory); border-color:var(--midnight);}
 
-.btn-block{
-  display:flex; width:100%; justify-content:center; align-items:center;
-  border:none; cursor:pointer; font-family:inherit; font-size:0.95rem; font-weight:600;
-  padding:15px 20px; border-radius:30px;
-  background:var(--gold); color:var(--midnight); transition:background .25s ease;
+.steps{list-style:none; counter-reset:step; display:grid; gap:12px;}
+.steps li{counter-increment:step; position:relative; padding-left:44px; color:#4a4d57; font-size:0.92rem; font-weight:300;}
+.steps li::before{
+  content:counter(step); position:absolute; left:0; top:0; width:30px; height:30px; border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-soft)); color:var(--midnight);
+  display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.85rem;
 }
-.btn-block:hover{background:var(--gold-soft);}
+.note{margin-top:22px; padding:14px 16px; border-radius:12px; background:rgba(200,155,60,0.12); color:#4a4d57; font-size:0.88rem; font-weight:300;}
+.note strong{color:var(--midnight); font-weight:600;}
+.contact-line{text-align:center; margin-top:18px; font-size:0.9rem; color:#4a4d57;}
+.contact-line a{color:#8a6418; font-weight:600;}
 
-.back-link{text-align:center; margin-top:16px;}
-.back-link a{color:#8a6418; font-size:0.88rem; font-weight:600;}
-
-.alert{padding:14px; border-radius:10px; margin-bottom:18px; font-weight:500; font-size:0.9rem;}
-.alert-info{background:#e8f4fd; color:#0c5460; border:1px solid #bee5eb;}
-.alert-success{background:#eaf7ea; color:#155724; border:1px solid #c3e6cb;}
-.alert-danger, .alert-error{background:#fdeaea; color:#721c24; border:1px solid #f5c6cb;}
-.alert-warning{background:#fff3cd; color:#856404; border:1px solid #ffeeba;}
-
-footer{background:var(--midnight); color:rgba(250,246,236,0.7); padding:70px 0 30px; position:relative; z-index:1;}
+footer{background:var(--midnight); color:rgba(250,246,236,0.72); padding:70px 0 0; position:relative; z-index:1;}
 .wrap{max-width:1160px; margin:0 auto; padding:0 28px;}
-.footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; padding-bottom:50px; border-bottom:1px solid rgba(250,246,236,0.12);}
-.footer-grid h5{color:var(--gold-soft); font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:18px; font-weight:600;}
-.footer-grid a{display:block; font-size:0.9rem; margin-bottom:12px; color:rgba(250,246,236,0.72);}
+.footer-grid{display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:40px; padding-bottom:44px; border-bottom:1px solid rgba(250,246,236,0.12);}
+.footer-grid h5{color:var(--gold-soft); font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:18px; font-weight:700;}
+.footer-grid a{display:block; font-size:0.9rem; margin-bottom:11px; color:rgba(250,246,236,0.75); transition:color .2s ease;}
 .footer-grid a:hover{color:var(--gold-soft);}
-.footer-brand{display:flex; align-items:center; gap:10px; font-family:'Cormorant Garamond', serif; font-size:1.6rem; font-weight:700; color:var(--white); margin-bottom:14px;}
-.footer-bottom{display:flex; justify-content:space-between; padding-top:26px; font-size:0.8rem; flex-wrap:wrap; gap:10px;}
+.footer-brand{display:flex; align-items:center; gap:10px; font-family:'Cormorant Garamond', serif; font-size:1.6rem; font-weight:700; color:var(--white); margin-bottom:12px;}
+.footer-about{font-size:0.9rem; font-weight:300; line-height:1.7; max-width:300px; margin-bottom:22px;}
+.footer-social{display:flex; gap:12px; flex-wrap:wrap;}
+.footer-social a{
+  width:42px; height:42px; border-radius:50%; margin:0;
+  border:1px solid rgba(228,199,122,0.5); color:var(--gold-soft);
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.8rem; font-weight:700; transition:all .25s ease;
+}
+.footer-social a:hover{background:var(--gold); border-color:var(--gold); color:var(--midnight);}
+.footer-contact p{font-size:0.9rem; margin-bottom:11px; line-height:1.6;}
+.footer-contact a{display:inline; margin:0;}
+.footer-bottom{
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
+  padding:26px 0 calc(28px + env(safe-area-inset-bottom,0px)); font-size:0.8rem;
+}
+.footer-bottom a{color:var(--gold-soft);}
 
-@media (min-width:1024px){
-  .give-shell{max-width:700px;}
-}
-@media (horizontal-viewport-segments: 2){
-  .give-shell{max-width:1000px;}
-}
+@media (min-width:1024px){ .give-shell{max-width:760px;} }
 @media (max-width:900px){
   .nav-links{display:none;}
   .menu-toggle{display:flex;}
-  .footer-grid{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr; gap:34px;}
+  .footer-grid > div:first-child{grid-column:1 / -1;}
 }
 @media (max-width:600px){
   .nav{padding:14px 18px;}
   .give-page{padding-left:12px; padding-right:12px;}
   .give-shell{gap:16px;}
-  .footer-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr; gap:30px;}
+  .footer-bottom{flex-direction:column; align-items:flex-start;}
+  footer{padding-top:54px;}
+  .bank-row{flex-direction:column; align-items:flex-start;}
 }
 @media (max-width:360px), (max-height:640px) and (max-width:600px){
   .give-page{padding-top:calc(92px + env(safe-area-inset-top,0px));}
   .glass{padding:18px; border-radius:14px;}
   .heading-card h1{font-size:1.7rem;}
-  .heading-card p{font-size:0.88rem;}
-  .give-summary{font-size:0.85rem;}
 }
 @media (orientation:landscape) and (max-height:500px){
   .give-page{justify-content:flex-start; padding-top:calc(84px + env(safe-area-inset-top,0px));}
   .heading-card{padding:14px;}
   .heading-card h1{font-size:1.6rem; margin-bottom:4px;}
-  .heading-card p{font-size:0.85rem;}
 }
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto;}
   .bg-slide{transition:none;}
 }
-.bg-veil{
-  background:linear-gradient(rgba(10,18,36,0.08), rgba(10,18,36,0.22));
+
+
+    .footer-grid{
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr 1fr;
+  gap:40px;
 }
-.glass{
-  background:rgba(250,246,236,0.82);
-  -webkit-backdrop-filter:blur(6px);
-  backdrop-filter:blur(6px);
-}
-@media (max-width:600px){
-  .bg-veil{
-    background:linear-gradient(rgba(10,18,36,0.04), rgba(10,18,36,0.16));
-  }
-  .glass{
-    background:rgba(250,246,236,0.70);
-  }
-  .info-card{
-    background:rgba(250,246,236,0.62);
-  }
-}
-@media (max-width:360px), (max-height:640px) and (max-width:600px){
-  .bg-veil{
-    background:linear-gradient(rgba(10,18,36,0.03), rgba(10,18,36,0.12));
-  }
+.footer-grid > div:first-child{grid-column:auto;}
+.footer-grid h5{margin-bottom:18px;}
+.footer-grid a{margin-bottom:11px;}
+.footer-social{display:flex; gap:12px; flex-wrap:wrap;}
+.footer-bottom{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;}
+
+@media (max-width:1024px){
+  .footer-grid{grid-template-columns:1fr 1fr 1fr; gap:34px 28px;}
+  .footer-grid > div:first-child{grid-column:1 / -1;}
 }
 
+@media (max-width:900px){
+  .footer-grid{grid-template-columns:1fr 1fr; gap:32px 24px;}
+}
+
+@media (max-width:600px){
+  .footer-grid{grid-template-columns:1fr 1fr; gap:26px 18px;}
+  .footer-grid > div:first-child, .footer-grid > .footer-contact{grid-column:1 / -1;}
+  .footer-grid h5{font-size:0.7rem; letter-spacing:0.1em; margin-bottom:12px;}
+  .footer-grid a{font-size:0.82rem; margin-bottom:8px;}
+  .footer-brand{font-size:1.35rem; margin-bottom:8px;}
+  .footer-about{font-size:0.82rem; margin-bottom:16px;}
+  .footer-contact p{font-size:0.82rem; margin-bottom:8px;}
+  .footer-social{gap:8px;}
+  .footer-social a{width:36px; height:36px; font-size:0.72rem;}
+  .footer-bottom{flex-direction:column; align-items:flex-start; gap:8px; font-size:0.72rem;}
+}
+
+@media (max-width:360px){
+  .footer-grid{grid-template-columns:1fr; gap:24px;}
+}
 </style>
 </head>
 <body>
@@ -232,109 +235,54 @@ footer{background:var(--midnight); color:rgba(250,246,236,0.7); padding:70px 0 3
   <div class="give-shell">
 
     <div class="glass heading-card">
-      <div class="eyebrow">Give &rsaquo; Offering</div>
-      <h1>Offering</h1>
-      <p>Every gift is received with gratitude. Your offering supports the weekly work and ministry of the parish.</p>
+      <div class="eyebrow">Offerings &amp; Tithes</div>
+      <h1>Give to the Work</h1>
+      <p>Your offering and tithe support the worship, outreach and upkeep of Saint Michael Parish. Every gift is received with gratitude.</p>
     </div>
 
-    <div class="glass form-panel">
-      {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-          {% for category, message in messages %}
-            <div class="alert alert-{{ category }}">{{ message }}</div>
-          {% endfor %}
-        {% endif %}
-      {% endwith %}
+    <div class="glass bank-card">
+      <div class="eyebrow">Bank transfer details</div>
+      <h2>How to give</h2>
 
-      <form action="{{ url_for('give') }}" method="POST">
-        {{ form.hidden_tag() }}
-
-        <div class="form-row">
-          {{ form.full_name.label }}
-          {{ form.full_name(class="form-control", placeholder="Your full name") }}
-          {% for error in form.full_name.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
+      <dl class="bank-list">
+        <div class="bank-row">
+          <dt>Bank</dt>
+          <dd>{{ bank.bank }}</dd>
         </div>
-
-        <div class="form-row">
-          {{ form.email.label }}
-          {{ form.email(class="form-control", placeholder="you@example.com") }}
-          {% for error in form.email.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
+        <div class="bank-row">
+          <dt>Account name</dt>
+          <dd id="accountName">{{ bank.account_name }}</dd>
+          <div class="value-wrap">
+            <button type="button" class="copy-btn" data-copy="accountName">Copy</button>
+          </div>
         </div>
-
-        <div class="form-row">
-          {{ form.phone.label }}
-          {{ form.phone(class="form-control", placeholder="08012345678") }}
-          {% for error in form.phone.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
+        <div class="bank-row">
+          <dt>Account number</dt>
+          <dd id="accountNumber">{{ bank.account_number or 'Not set' }}</dd>
+          {% if bank.account_number %}
+          <div class="value-wrap">
+            <button type="button" class="copy-btn" data-copy="accountNumber">Copy</button>
+          </div>
+          {% endif %}
         </div>
+      </dl>
 
-        <div class="form-row">
-          {{ form.donation_type.label }}
-          {{ form.donation_type(class="form-control") }}
-          {% for error in form.donation_type.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
-        </div>
+      <ol class="steps">
+        <li>Open your bank app and transfer the amount you wish to give to the account above.</li>
+        <li>Use your full name as the transfer narration, so the parish can match your gift.</li>
+        <li>Keep your transfer receipt. You can send it to the parish office if you need confirmation.</li>
+      </ol>
 
-        <div class="form-row">
-          {{ form.amount.label }}
-          {{ form.amount(class="form-control", placeholder="Enter amount", min="100") }}
-          {% for error in form.amount.errors %}<small class="text-danger">{{ error }}</small>{% endfor %}
-        </div>
-
-        <div class="give-summary">
-          <span>You're giving</span>
-          <strong>
-            ₦ <span id="displayAmount">0</span>
-            &bull;
-            <span id="displayType">Offering</span>
-          </strong>
-        </div>
-
-        <button type="submit" class="btn-block">Proceed to Payment</button>
-      </form>
-
-      <p class="back-link"><a href="{{ url_for('index') }}">&larr; Homepage</a></p>
+      <div class="note">
+        <strong>Tithes and offerings only.</strong> This account is for church giving. Please do not send school fees or other payments here.
+      </div>
     </div>
+
+    <p class="contact-line">Questions about giving? Contact the parish office on <a href="https://wa.me/2348037126207" target="_blank" rel="noopener">WhatsApp</a>.</p>
 
   </div>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand">
-          <span class="star"><svg viewBox="0 0 24 24" fill="#E4C77A"><path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z"/></svg></span>
-          Celestial Church of Christ
-        </div>
-        <p style="font-size:0.88rem; max-width:280px; font-weight:300;">Saint Michael Parish &mdash; a community of faith, order, and light in the Aladura tradition.</p>
-      </div>
-      <div>
-        <h5>Explore</h5>
-        <a href="{{ url_for('about') }}">About Us</a>
-        <a href="{{ url_for('worship') }}">Worship</a>
-        <a href="{{ url_for('sermons') }}">Sermons</a>
-        <a href="{{ url_for('gallery') }}">Gallery</a>
-      </div>
-      <div>
-        <h5>Church</h5>
-        <a href="{{ url_for('about') }}#governance">Governance &amp; Policies</a>
-        <a href="{{ url_for('about') }}#departments">Departments</a>
-        <a href="{{ url_for('announcements') }}">Resources</a>
-        <a href="{{ url_for('give') }}">Give</a>
-      </div>
-      <div>
-        <h5>Contact</h5>
-        <a href="{{ url_for('contact') }}">Parish Address</a>
-        <a href="{{ url_for('contact') }}">Phone / WhatsApp</a>
-        <a href="{{ url_for('contact') }}">Email the Office</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>&copy; 2026 Celestial Church of Christ, Global Blessed Crusader, Saint Michael Parish. All rights reserved.</span>
-      <span>Built for the Kingdom.</span>
-      <span>Developed by <a href="https://abenicodecraftportfolio.netlify.app/">abenicodecraft</a></span>
-    </div>
-  </div>
-</footer>
 
 <script>
   const toggle = document.querySelector('.menu-toggle');
@@ -344,22 +292,16 @@ footer{background:var(--midnight); color:rgba(250,246,236,0.7); padding:70px 0 3
     links.style.display = open ? 'none' : 'flex';
     links.style.cssText += open ? '' : 'position:absolute; top:74px; left:0; right:0; background:#FAF6EC; flex-direction:column; padding:20px 28px; border-bottom:1px solid rgba(15,27,51,0.12); gap:14px; display:flex;';
   });
-</script>
-<script>
-  const amountInput = document.getElementById("amount");
-  const typeInput = document.getElementById("donation_type");
-  const displayAmount = document.getElementById("displayAmount");
-  const displayType = document.getElementById("displayType");
 
-  function updateSummary(){
-    const amount = amountInput.value || 0;
-    displayAmount.textContent = Number(amount).toLocaleString();
-    displayType.textContent = typeInput.options[typeInput.selectedIndex].text;
-  }
-
-  amountInput.addEventListener("input", updateSummary);
-  typeInput.addEventListener("change", updateSummary);
-  updateSummary();
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const text = document.getElementById(btn.dataset.copy).textContent.trim();
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+      });
+    });
+  });
 </script>
 <script>
 (function(){

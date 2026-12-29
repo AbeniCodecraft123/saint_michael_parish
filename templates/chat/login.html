@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Team Chat — Saint Michael Parish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Work Sans',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at top,#1c2e52,#0F1B33 60%,#0a1224);color:#FAF6EC;}
+.card{background:#FAF6EC;color:#20222A;border-radius:18px;padding:40px 34px;max-width:420px;width:100%;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.4);}
+.eyebrow{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#8a6418;font-weight:700;margin-bottom:10px;}
+h1{font-family:'Cormorant Garamond',serif;color:#0F1B33;font-size:2rem;margin-bottom:10px;}
+p{color:#4a4d57;font-size:.92rem;line-height:1.6;margin-bottom:24px;}
+.btn{display:inline-block;padding:14px 28px;border-radius:30px;background:#C89B3C;color:#0F1B33;font-weight:700;text-decoration:none;font-size:.95rem;}
+.btn:hover{background:#E4C77A;}
+.flash{padding:12px 14px;border-radius:10px;margin-bottom:18px;font-size:.86rem;background:rgba(178,58,58,.08);color:#B23A3A;border:1px solid rgba(178,58,58,.3);}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="eyebrow">Saint Michael Parish</div>
+  <h1>Team Chat</h1>
+  <p>Sign in with your approved Google account to read and send private messages to the other team members.</p>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}<div class="flash">{{ message }}</div>{% endfor %}
+  {% endwith %}
+  <a class="btn" href="{{ url_for('google.login') }}">Sign in with Google</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>{{ group }} — Saint Michael Parish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --midnight:#0F1B33;
+  --midnight-2:#1F3461;
+  --gold:#C89B3C;
+  --gold-soft:#E4C77A;
+  --ivory:#FAF6EC;
+  --paper:#EFE9D8;
+  --line:#E3DCC8;
+  --ink:#20222A;
+  --muted:#7C808B;
+  --danger:#B23A3A;
+  --bubble-mine:#1F3461;
+  --bubble-theirs:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{
+  font-family:'Work Sans',sans-serif;color:var(--ink);background:var(--paper);
+  display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;}
+
+.top{
+  display:flex;align-items:center;gap:12px;padding:12px 16px;flex-shrink:0;
+  background:linear-gradient(120deg,var(--midnight) 0%,var(--midnight-2) 100%);
+  color:var(--ivory);box-shadow:0 4px 18px rgba(15,27,51,.25);z-index:2;
+}
+.avatar{
+  width:44px;height:44px;border-radius:50%;flex-shrink:0;position:relative;
+  background:linear-gradient(135deg,var(--gold-soft),var(--gold));color:var(--midnight);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.25rem;
+  box-shadow:0 0 0 2px rgba(228,199,122,.35);
+}
+.avatar::after{
+  content:'';position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;
+  background:#38C172;border:2px solid var(--midnight);
+}
+.head{flex:1;min-width:0;}
+.title{
+  font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.18rem;letter-spacing:.2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.sub{font-size:.74rem;color:rgba(250,246,236,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;}
+.top-actions{display:flex;align-items:center;gap:8px;}
+.chip-btn{
+  background:rgba(250,246,236,.1);color:var(--gold-soft);border:1px solid rgba(228,199,122,.35);
+  border-radius:20px;padding:6px 12px;font-size:.76rem;font-weight:600;cursor:pointer;white-space:nowrap;
+}
+.chip-btn:hover{background:rgba(250,246,236,.18);}
+.alerts{background:var(--gold);color:var(--midnight);border-color:var(--gold);}
+.alerts:hover{background:var(--gold-soft);}
+.top-actions a.signout{font-size:.76rem;color:var(--gold-soft);font-weight:600;white-space:nowrap;padding:6px 4px;}
+
+.members{
+  flex-shrink:0;background:#fff;border-bottom:1px solid var(--line);
+  display:flex;gap:14px;overflow-x:auto;padding:12px 16px;scrollbar-width:none;
+}
+.members::-webkit-scrollbar{display:none;}
+.member{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:64px;font-size:.7rem;color:#4a4d57;text-align:center;}
+.member .ring{
+  width:44px;height:44px;border-radius:50%;padding:2px;
+  background:linear-gradient(135deg,#E3DCC8,#E3DCC8);
+}
+.member.admin .ring{background:linear-gradient(135deg,var(--gold),var(--gold-soft));}
+.member .initial{
+  width:100%;height:100%;border-radius:50%;background:var(--midnight-2);color:var(--ivory);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.95rem;
+}
+.member .name{max-width:76px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.member .role{font-size:.62rem;color:#8a6418;font-weight:700;letter-spacing:.04em;text-transform:uppercase;}
+.member.you .name::after{content:' (you)';color:var(--muted);font-weight:400;}
+
+.room{flex:1;min-height:0;display:flex;position:relative;}
+.room::before{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23C89B3C' stroke-opacity='.14' stroke-width='1.2'><path d='M20 20l6 6m0-6l-6 6'/><circle cx='80' cy='30' r='5'/><path d='M50 85c4-6 12-6 16 0'/><path d='M100 90l4 8h-8z'/><path d='M12 70a6 6 0 0 1 12 0'/></g></svg>");
+  background-size:120px 120px;
+}
+.messages{
+  position:relative;flex:1;overflow-y:auto;padding:16px 14px 20px;
+  display:flex;flex-direction:column;gap:4px;scroll-behavior:smooth;
+}
+
+.day{align-self:center;margin:10px 0 6px;}
+.day span{
+  background:rgba(255,255,255,.85);color:#4a4d57;font-size:.72rem;font-weight:600;
+  padding:5px 12px;border-radius:20px;box-shadow:0 1px 2px rgba(0,0,0,.06);
+}
+
+.row{display:flex;margin-top:2px;}
+.row.mine{justify-content:flex-end;}
+.row.theirs{justify-content:flex-start;}
+.row + .row.mine.spaced, .row + .row.theirs.spaced{margin-top:10px;}
+
+.bubble{
+  position:relative;max-width:min(78%,520px);padding:8px 11px 6px;border-radius:14px;
+  font-size:.93rem;line-height:1.42;box-shadow:0 1px 1.5px rgba(15,27,51,.12);
+  word-wrap:break-word;overflow-wrap:anywhere;
+}
+.row.mine .bubble{background:var(--bubble-mine);color:var(--ivory);border-top-right-radius:4px;}
+.row.theirs .bubble{background:var(--bubble-theirs);border-top-left-radius:4px;}
+.row.mine .bubble::after{
+  content:'';position:absolute;top:0;right:-7px;width:0;height:0;
+  border-top:9px solid var(--bubble-mine);border-right:9px solid transparent;
+}
+.row.theirs .bubble::before{
+  content:'';position:absolute;top:0;left:-7px;width:0;height:0;
+  border-top:9px solid var(--bubble-theirs);border-left:9px solid transparent;
+}
+
+.sender{font-size:.78rem;font-weight:700;color:#8a6418;margin-bottom:2px;word-break:break-all;display:flex;align-items:center;gap:6px;}
+.admin-tag{font-size:.6rem;background:var(--gold);color:var(--midnight);border-radius:8px;padding:1px 6px;font-weight:700;letter-spacing:.03em;}
+.text{white-space:pre-wrap;}
+.deleted{font-style:italic;opacity:.72;font-size:.87rem;display:flex;align-items:center;gap:6px;}
+.deleted::before{content:'🚫';font-style:normal;font-size:.8rem;}
+
+.thumb{display:block;max-width:250px;width:100%;border-radius:10px;margin:4px 0 2px;}
+.file{
+  display:flex;align-items:center;gap:8px;margin:4px 0 2px;padding:9px 10px;border-radius:10px;
+  background:rgba(200,155,60,.14);font-size:.84rem;font-weight:500;max-width:260px;
+}
+.file::before{content:'📄';font-size:1.1rem;}
+.row.mine .file{background:rgba(228,199,122,.18);color:var(--ivory);}
+
+.meta{font-size:.66rem;opacity:.62;text-align:right;margin-top:3px;display:flex;justify-content:flex-end;gap:4px;align-items:center;}
+.meta .edited{font-style:italic;}
+
+.actions{display:flex;gap:12px;margin-top:5px;padding-top:5px;border-top:1px solid rgba(15,27,51,.08);font-size:.7rem;}
+.row.mine .actions{border-top-color:rgba(250,246,236,.14);}
+.actions button{background:none;border:none;padding:0;color:inherit;opacity:.65;cursor:pointer;font-size:.72rem;font-weight:600;}
+.actions button:hover{opacity:1;}
+.actions .danger{color:var(--danger);}
+.row.mine .actions .danger{color:#F4A5A5;}
+
+.editing textarea{
+  width:100%;min-height:54px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);
+  font-family:inherit;font-size:16px;color:var(--ink);background:#fff;resize:vertical;
+}
+.editing .row-btns{display:flex;gap:8px;margin-top:6px;justify-content:flex-end;}
+.editing .row-btns button{padding:5px 12px;border-radius:14px;border:none;font-size:.76rem;font-weight:700;cursor:pointer;background:var(--gold);color:var(--midnight);}
+.editing .row-btns .cancel{background:#E6E1D2;color:#333;}
+
+.empty{margin:auto;text-align:center;color:var(--muted);font-size:.9rem;padding:24px;background:rgba(255,255,255,.8);border-radius:14px;}
+.empty strong{display:block;font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--midnight);margin-bottom:4px;}
+
+.composer{
+  position:relative;z-index:2;display:flex;align-items:flex-end;gap:8px;flex-shrink:0;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:transparent;
+}
+.attach{
+  width:44px;height:44px;flex-shrink:0;border-radius:50%;background:#fff;color:var(--midnight);
+  box-shadow:0 2px 6px rgba(15,27,51,.15);display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;cursor:pointer;font-size:1.15rem;
+}
+.attach:hover{background:var(--ivory);}
+.attach input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;}
+.input-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;}
+.filechip{
+  align-self:flex-start;max-width:100%;font-size:.76rem;font-weight:500;background:#fff;
+  border:1px solid var(--line);border-radius:12px;padding:6px 10px;box-shadow:0 1px 3px rgba(0,0,0,.06);
+  word-break:break-all;
+}
+.field{
+  display:flex;align-items:flex-end;background:#fff;border-radius:24px;padding:4px 6px 4px 16px;
+  box-shadow:0 2px 8px rgba(15,27,51,.12);
+}
+textarea{
+  flex:1;width:100%;resize:none;min-height:36px;max-height:120px;padding:9px 0;border:none;outline:none;
+  background:transparent;font-family:inherit;font-size:16px;line-height:1.4;color:var(--ink);
+}
+.send{
+  width:44px;height:44px;flex-shrink:0;border:none;border-radius:50%;cursor:pointer;
+  background:linear-gradient(135deg,var(--gold),var(--gold-soft));color:var(--midnight);
+  box-shadow:0 4px 12px rgba(200,155,60,.4);display:flex;align-items:center;justify-content:center;
+  font-size:1.05rem;margin-left:4px;
+}
+.send:hover{transform:translateY(-1px);}
+.send:disabled{opacity:.6;cursor:default;transform:none;}
+
+@media (max-width:600px){
+  .top{padding:10px 12px;}
+  .bubble{max-width:86%;}
+  .member{min-width:58px;}
+  .thumb{max-width:200px;}
+}
+@media (min-width:900px){
+  .messages{padding:22px 8%;}
+  .bubble{font-size:.96rem;}
+}
+@media (prefers-reduced-motion: reduce){
+  .messages{scroll-behavior:auto;}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="avatar">{{ group[0] }}</div>
+  <div class="head">
+    <div class="title">{{ group }}</div>
+    <div class="sub">{{ members|length }} members · Signed in as {{ name }}{% if is_admin %} · Admin{% endif %}</div>
+  </div>
+  <div class="top-actions">
+    {% if is_admin %}<a class="chip-btn" href="{{ url_for('chat.manage') }}">👥 Members</a>{% endif %}
+    <button type="button" id="enableAlerts" class="chip-btn alerts" hidden>🔔 Alerts</button>
+    <a class="signout" href="{{ url_for('chat.logout') }}">Sign out</a>
+  </div>
+</header>
+
+<nav class="members" aria-label="Members">
+  {% for m in members %}
+  <div class="member{% if m in admins %} admin{% endif %}{% if m == me %} you{% endif %}">
+    <div class="ring"><div class="initial">{{ m[0]|upper }}</div></div>
+    <div class="name">{{ m.split('@')[0] }}</div>
+    {% if m in admins %}<div class="role">Admin</div>{% endif %}
+  </div>
+  {% endfor %}
+</nav>
+
+<main class="room">
+  <div class="messages" id="messages">
+    {% for msg in messages %}
+      {% set item = serialize(msg) %}
+      {% if loop.first or loop.previtem.created_at.date() != msg.created_at.date() %}
+      <div class="day"><span>{{ msg.created_at.strftime('%A, %d %B %Y') }}</span></div>
+      {% endif %}
+      <div class="row {{ 'mine' if item.mine else 'theirs' }}" data-id="{{ msg.id }}" data-date="{{ msg.created_at.strftime('%Y-%m-%d') }}">
+        <div class="bubble">
+          {% if not item.mine %}
+          <div class="sender">{{ msg.sender_name }}{% if msg.sender_email in admins %}<span class="admin-tag">Admin</span>{% endif %}</div>
+          {% endif %}
+          {% if item.deleted %}
+            <div class="deleted">{{ 'Deleted by the admin' if item.deleted_by_admin else 'This message was deleted' }}</div>
+          {% else %}
+            {% if msg.body %}<div class="text">{{ msg.body }}</div>{% endif %}
+            {% if msg.file %}
+              {% if msg.file.mimetype.startswith('image/') %}
+              <a href="{{ url_for('chat.file', file_id=msg.file.id) }}" target="_blank" rel="noopener">
+                <img class="thumb" src="{{ url_for('chat.file', file_id=msg.file.id) }}" alt="{{ msg.file.filename }}">
+              </a>
+              {% else %}
+              <a class="file" href="{{ url_for('chat.file', file_id=msg.file.id) }}" target="_blank" rel="noopener">{{ msg.file.filename }} · {{ (msg.file.size / 1024)|round(0)|int }} KB</a>
+              {% endif %}
+            {% endif %}
+          {% endif %}
+          <div class="meta">{% if msg.edited_at and not item.deleted %}<span class="edited">edited</span>{% endif %}<span>{{ msg.created_at.strftime('%I:%M %p') }}</span></div>
+          {% if not item.deleted and (item.can_edit or item.can_delete) %}
+          <div class="actions">
+            {% if item.can_edit %}<button type="button" class="js-edit">Edit</button>{% endif %}
+            {% if item.can_delete %}<button type="button" class="js-delete danger">Delete</button>{% endif %}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    {% else %}
+      <div class="empty"><strong>Welcome to {{ group }}</strong>No messages yet. Start the conversation.</div>
+    {% endfor %}
+  </div>
+</main>
+
+<form class="composer" id="composer">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label class="attach" title="Attach a photo or file">
+    📎
+    <input type="file" name="file" id="fileInput" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt">
+  </label>
+  <div class="input-col">
+    <div class="filechip" id="fileChip" hidden></div>
+    <div class="field">
+      <textarea name="body" id="bodyInput" maxlength="2000" rows="1" placeholder="Message"></textarea>
+    </div>
+  </div>
+  <button type="submit" class="send" aria-label="Send">➤</button>
+</form>
+
+<script>
+(function () {
+  var groupName = {{ group|tojson }};
+  var myEmail = {{ me|tojson }};
+  var isAdmin = {{ 'true' if is_admin else 'false' }};
+  var csrf = {{ csrf_token()|tojson }};
+  var box = document.getElementById('messages');
+  var form = document.getElementById('composer');
+  var body = document.getElementById('bodyInput');
+  var fileInput = document.getElementById('fileInput');
+  var chip = document.getElementById('fileChip');
+  var enableBtn = document.getElementById('enableAlerts');
+  var baseTitle = document.title;
+  var hiddenNew = 0;
+
+  var rows = box.querySelectorAll('.row');
+  var lastId = rows.length ? parseInt(rows[rows.length - 1].dataset.id, 10) : 0;
+  var lastDate = rows.length ? rows[rows.length - 1].dataset.date : '';
+  box.scrollTop = box.scrollHeight;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function post(url, data) {
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrf },
+      body: JSON.stringify(data || {}),
+      credentials: 'same-origin'
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); });
+  }
+
+  function beep() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      var ctx = new Ctx();
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.frequency.value = 880;
+      gain.gain.value = 0.05;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.18);
+    } catch (e) {}
+  }
+
+  function buildRow(item) {
+    var row = el('div', 'row ' + (item.mine ? 'mine' : 'theirs'));
+    row.dataset.id = item.id;
+    row.dataset.date = item.iso.slice(0, 10);
+    var bubble = el('div', 'bubble');
+
+    if (!item.mine) {
+      var sender = el('div', 'sender', item.sender);
+      bubble.appendChild(sender);
+    }
+
+    if (item.deleted) {
+      bubble.appendChild(el('div', 'deleted', item.deleted_by_admin ? 'Deleted by the admin' : 'This message was deleted'));
+    } else {
+      if (item.body) bubble.appendChild(el('div', 'text', item.body));
+      if (item.file) {
+        if (item.file.image) {
+          var a = el('a');
+          a.href = item.file.url; a.target = '_blank'; a.rel = 'noopener';
+          var img = el('img', 'thumb');
+          img.src = item.file.url; img.alt = item.file.name;
+          a.appendChild(img);
+          bubble.appendChild(a);
+        } else {
+          var f = el('a', 'file', item.file.name + ' · ' + Math.round(item.file.size / 1024) + ' KB');
+          f.href = item.file.url; f.target = '_blank'; f.rel = 'noopener';
+          bubble.appendChild(f);
+        }
+      }
+    }
+
+    var meta = el('div', 'meta');
+    if (item.edited) meta.appendChild(el('span', 'edited', 'edited'));
+    meta.appendChild(el('span', '', item.time));
+    bubble.appendChild(meta);
+
+    if (!item.deleted && (item.can_edit || item.can_delete)) {
+      var actions = el('div', 'actions');
+      if (item.can_edit) actions.appendChild(el('button', 'js-edit', 'Edit'));
+      if (item.can_delete) actions.appendChild(el('button', 'js-delete danger', 'Delete'));
+      bubble.appendChild(actions);
+    }
+
+    row.appendChild(bubble);
+    return row;
+  }
+
+  function addDayIfNeeded(item) {
+    var dayKey = item.iso.slice(0, 10);
+    if (dayKey !== lastDate) {
+      var day = el('div', 'day');
+      day.appendChild(el('span', '', item.date));
+      box.appendChild(day);
+      lastDate = dayKey;
+    }
+  }
+
+  function addMessage(item) {
+    var empty = box.querySelector('.empty');
+    if (empty) empty.remove();
+    addDayIfNeeded(item);
+    box.appendChild(buildRow(item));
+    if (item.id > lastId) lastId = item.id;
+  }
+
+  function replaceMessage(item) {
+    var existing = box.querySelector('.row[data-id="' + item.id + '"]');
+    if (existing) existing.replaceWith(buildRow(item));
+  }
+
+  function alertFor(item) {
+    if (item.mine) return;
+    if (!document.hidden && document.hasFocus()) return;
+    hiddenNew++;
+    document.title = '(' + hiddenNew + ') ' + baseTitle;
+    beep();
+    if ('Notification' in window && Notification.permission === 'granted') {
+      var n = new Notification(groupName, {
+        body: item.sender + ': ' + (item.deleted ? 'Message deleted' : (item.body || 'Sent a file')),
+        tag: 'chat'
+      });
+      n.onclick = function () { window.focus(); n.close(); };
+    }
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) { hiddenNew = 0; document.title = baseTitle; }
+  });
+
+  function poll() {
+    fetch('{{ url_for("chat.poll") }}?after=' + lastId, { credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        var nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 160;
+        var hasMine = false;
+        data.messages.forEach(function (m) {
+          addMessage(m);
+          if (m.mine) hasMine = true; else alertFor(m);
+        });
+        if (data.messages.length && (nearBottom || hasMine)) box.scrollTop = box.scrollHeight;
+      })
+      .catch(function () {});
+  }
+
+  function refreshVisible() {
+    var ids = Array.prototype.map.call(box.querySelectorAll('.row'), function (r) { return r.dataset.id; })
+      .filter(Boolean).slice(-100).join(',');
+    if (!ids) return;
+    fetch('{{ url_for("chat.state") }}?ids=' + ids, { credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        data.messages.forEach(function (m) {
+          var row = box.querySelector('.row[data-id="' + m.id + '"]');
+          if (!row) return;
+          var textNode = row.querySelector('.text');
+          var changed = (m.deleted && !row.querySelector('.deleted')) ||
+                        (!m.deleted && textNode && textNode.textContent !== m.body) ||
+                        (m.edited && !row.querySelector('.edited'));
+          if (changed) replaceMessage(m);
+        });
+      })
+      .catch(function () {});
+  }
+
+  setInterval(poll, 3000);
+  setInterval(refreshVisible, 6000);
+
+  box.addEventListener('click', function (e) {
+    var editBtn = e.target.closest('.js-edit');
+    var delBtn = e.target.closest('.js-delete');
+    var row = e.target.closest('.row');
+    if (!row) return;
+    var id = row.dataset.id;
+
+    if (delBtn) {
+      var msg = isAdmin && row.classList.contains('theirs')
+        ? 'Delete this message for everyone? As admin, this removes it from the group.'
+        : 'Delete this message for everyone?';
+      if (!confirm(msg)) return;
+      post('/chat/delete/' + id).then(function (r) {
+        if (r.ok) replaceMessage(r.j.message);
+        else alert(r.j.error || 'Could not delete this message.');
+      });
+    }
+
+    if (editBtn) {
+      var textNode = row.querySelector('.text');
+      if (!textNode) return;
+      var original = textNode.textContent;
+      var wrap = el('div', 'editing');
+      var ta = el('textarea');
+      ta.value = original;
+      var btns = el('div', 'row-btns');
+      var save = el('button', '', 'Save');
+      var cancel = el('button', 'cancel', 'Cancel');
+      btns.appendChild(cancel);
+      btns.appendChild(save);
+      wrap.appendChild(ta);
+      wrap.appendChild(btns);
+      textNode.replaceWith(wrap);
+      ta.focus();
+
+      cancel.addEventListener('click', function () {
+        var restored = el('div', 'text', original);
+        wrap.replaceWith(restored);
+        row.querySelectorAll('.actions').forEach(function () {});
+      });
+
+      save.addEventListener('click', function () {
+        var text = ta.value.trim();
+        if (!text) { alert('Message cannot be empty.'); return; }
+        post('/chat/edit/' + id, { body: text }).then(function (r) {
+          if (r.ok) replaceMessage(r.j.message);
+          else alert(r.j.error || 'Could not save the edit.');
+        });
+      });
+    }
+  });
+
+  if (enableBtn && 'Notification' in window && Notification.permission === 'default') {
+    enableBtn.hidden = false;
+    enableBtn.addEventListener('click', function () {
+      Notification.requestPermission().then(function (p) {
+        if (p !== 'default') enableBtn.hidden = true;
+      });
+    });
+  }
+
+  function autoGrow() {
+    body.style.height = 'auto';
+    body.style.height = Math.min(body.scrollHeight, 120) + 'px';
+  }
+  body.addEventListener('input', autoGrow);
+
+  body.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      form.requestSubmit();
+    }
+  });
+
+  fileInput.addEventListener('change', function () {
+    var f = fileInput.files[0];
+    chip.hidden = !f;
+    chip.textContent = f ? '📎 ' + f.name + ' (' + Math.round(f.size / 1024) + ' KB)' : '';
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = fileInput.files[0];
+    if (!body.value.trim() && !f) return;
+    if (f && f.size > 10 * 1024 * 1024) { alert('That file is larger than 10 MB.'); return; }
+    var btn = form.querySelector('.send');
+    btn.disabled = true;
+    var data = new FormData(form);
+    fetch('{{ url_for("chat.send") }}', { method: 'POST', body: data, credentials: 'same-origin' })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok) { alert(res.j.error || 'Could not send.'); return; }
+        addMessage(res.j.message);
+        box.scrollTop = box.scrollHeight;
+        body.value = '';
+        body.style.height = 'auto';
+        fileInput.value = '';
+        chip.hidden = true;
+        chip.textContent = '';
+      })
+      .catch(function () { alert('Could not send. Check your connection and try again.'); })
+      .finally(function () { btn.disabled = false; body.focus(); });
+  });
+})();
+</script>
+</body>
+</html>

@@ -8,16 +8,14 @@
 # database for youth department
 # database for gallery
 
-from datetime import datetime
 from database_running import db
-from wtforms import (StringField, PasswordField, SubmitField, FileField, TextAreaField,
-                     TimeField, SelectField, DateField,
-                     BooleanField, IntegerField,HiddenField, DecimalField)
+from wtforms import (StringField, SubmitField,IntegerField, TextAreaField,
+                     SelectField, DateField,
+                     BooleanField, DecimalField)
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileField, FileAllowed, FileRequired
-from werkzeug.security import generate_password_hash, check_password_hash
-from wtforms.validators import DataRequired, Email, Length, EqualTo, Optional, NumberRange
-
+from wtforms.validators import DataRequired, Email, Length,  Optional, NumberRange
+from datetime import datetime, timezone
 
 class Prayer_Request(db.Model):
     __tablename__ = 'prayer_request'
@@ -741,3 +739,70 @@ class ResourceForm(FlaskForm):
     )
     file = FileField("File", validators=[FileRequired(), FileAllowed(["pdf", "doc", "docx"], "PDF/Word only")])
     submit = SubmitField("Upload Resource")
+
+
+def chat_now():
+    return datetime.now(timezone.utc).replace(tzinfo=None)
+
+
+class ChatFile(db.Model):
+    __bind_key__ = "chat"
+    __tablename__ = "chat_file"
+    id = db.Column(db.Integer, primary_key=True)
+    filename = db.Column(db.String(255), nullable=False)
+    mimetype = db.Column(db.String(100), nullable=False)
+    size = db.Column(db.Integer, nullable=False)
+    data = db.Column(db.LargeBinary, nullable=False)
+    uploaded_by = db.Column(db.String(255), nullable=False)
+    created_at = db.Column(db.DateTime, default=chat_now)
+
+
+class ChatMessage(db.Model):
+    __bind_key__ = "chat"
+    __tablename__ = "chat_message"
+    id = db.Column(db.Integer, primary_key=True)
+    sender_email = db.Column(db.String(255), nullable=False, index=True)
+    sender_name = db.Column(db.String(255), nullable=False)
+    body = db.Column(db.Text, nullable=True)
+    file_id = db.Column(db.Integer, db.ForeignKey("chat_file.id"), nullable=True)
+    created_at = db.Column(db.DateTime, default=chat_now, index=True)
+    edited_at = db.Column(db.DateTime, nullable=True)
+    deleted_at = db.Column(db.DateTime, nullable=True)
+    deleted_by = db.Column(db.String(255), nullable=True)
+    file = db.relationship("ChatFile", lazy="joined")
+
+
+class ChatMemberState(db.Model):
+    __bind_key__ = "chat"
+    __tablename__ = "chat_member_state"
+    email = db.Column(db.String(255), primary_key=True)
+    last_seen_at = db.Column(db.DateTime, nullable=True)
+    last_emailed_at = db.Column(db.DateTime, nullable=True)
+
+class ChatPreference(db.Model):
+    __bind_key__ = "chat"
+    __tablename__ = "chat_preference"
+    email = db.Column(db.String(255), primary_key=True)
+    email_alerts = db.Column(db.Boolean, nullable=False, default=True)
+    push_alerts = db.Column(db.Boolean, nullable=False, default=True)
+    show_preview = db.Column(db.Boolean, nullable=False, default=True)
+
+class ChatMember(db.Model):
+    __bind_key__ = "chat"
+    __tablename__ = "chat_member"
+    email = db.Column(db.String(255), primary_key=True)
+    name = db.Column(db.String(255), nullable=True)
+    is_admin = db.Column(db.Boolean, nullable=False, default=False)
+    active = db.Column(db.Boolean, nullable=False, default=True)
+    added_by = db.Column(db.String(255), nullable=True)
+    added_at = db.Column(db.DateTime, default=chat_now)
+
+class PushSubscription(db.Model):
+    __bind_key__ = "chat"
+    __tablename__ = "push_subscription"
+    id = db.Column(db.Integer, primary_key=True)
+    email = db.Column(db.String(255), nullable=False, index=True)
+    endpoint = db.Column(db.String(500), nullable=False, unique=True)
+    p256dh = db.Column(db.String(255), nullable=False)
+    auth = db.Column(db.String(255), nullable=False)
+    created_at = db.Column(db.DateTime, default=chat_now)

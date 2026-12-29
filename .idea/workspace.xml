@@ -5,7 +5,32 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="851ccfbb-9bcc-483d-aec9-95dbd2107f3e" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/templates/donation_summary.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/donation_summary.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/chat.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/make_vapid_key.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/static/js/chart-alerts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/chat/inbox.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/chat/login.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/templates/chat/manage.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/church_database.py" beforeDir="false" afterPath="$PROJECT_DIR$/church_database.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/id_oluso-1.jpeg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/payment.py" beforeDir="false" afterPath="$PROJECT_DIR$/payment.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/saint_michael_backend.py" beforeDir="false" afterPath="$PROJECT_DIR$/saint_michael_backend.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/images/WhatsApp Image 2026-08-04 at 10.08.05 AM.jpeg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/static/images/WhatsApp Image 2026-08-04 at 4.35.04 PM.jpeg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/about.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/about.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/admin/admin_dashboard.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/admin/admin_dashboard.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/announcements.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/announcements.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/board_page.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/board_page.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/contact.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/contact.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/gallery.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/gallery.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/give-offering.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/give-other.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/give-tithe.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/give.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/give.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/sermons.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/sermons.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/templates/worship.html" beforeDir="false" afterPath="$PROJECT_DIR$/templates/worship.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -16,6 +41,7 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Python Script" />
+        <option value="HTML File" />
       </list>
     </option>
   </component>
@@ -35,18 +61,20 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;Python.saint_michael_backend.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/USER/Desktop/web_project/SAINT_MICHAEL_PROJECT_FILE/st-michael-parish-website/templates&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "DefaultHtmlFileTemplate": "HTML File",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.make_vapid_key.executor": "Run",
+    "Python.saint_michael_backend.executor": "Run",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "master",
+    "last_opened_file_path": "C:/Users/USER/Desktop/web_project/SAINT_MICHAEL_PROJECT_FILE/st-michael-parish-website"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\USER\Desktop\web_project\SAINT_MICHAEL_PROJECT_FILE\st-michael-parish-website\templates" />
@@ -72,16 +100,5 @@
       <updated>1797322387240</updated>
     </task>
     <servers />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
-          <url>file://$PROJECT_DIR$/church_database.py</url>
-          <line>10</line>
-          <option name="timeStamp" value="2" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
 </project>
